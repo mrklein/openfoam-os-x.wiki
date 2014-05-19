@@ -1,0 +1,1 @@
+**As the guide is valid for different versions of `OpenFOAM` I'll use it in the form 2.N.M, where N, M = 2, 2 for version 2.2.2, and N, M=3, 0 for version 2.3.0**
