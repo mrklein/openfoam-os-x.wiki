@@ -9,7 +9,7 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In t
 
 Here is whole procedure, below it will be split in steps with comment.
 
-```
+```sh
 $ brew tap homebrew/science
 $ brew install open-mpi --disable-fortran
 $ brew install scotch
@@ -34,7 +34,7 @@ So, basically installation process can be split into following parts
 ## Install dependencies
 Basic version just needs [OpenMPI](http://open-mpi.org) and [Scotch](http://www.labri.fr/perso/pelegrin/scotch/) libraries, for certain operations on surfaces [CGAL](http://https://www.cgal.org) is needed. To install these dependencies the following commands are executed:
 
-```
+```sh
 $ brew tap homebrew/science
 $ brew install open-mpi --disable-fortran
 $ brew install scotch
@@ -48,7 +48,7 @@ The first adds formulas from [Science](https://github.com/Homebrew/homebrew-scie
 
 As release sources come packed in tarballs one can safely download them to case insensitive file system with
 
-```
+```sh
 $ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.X.Y.tgz > 
 ```
 
@@ -56,7 +56,7 @@ $ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.X.Y.tgz >
 
 IIRC there is a guide on [openfoamwiki.net](http://openfoamwiki.net) on how to create disk image with Disk utility. I think this way is long and error-prone, so I prefer to create images with CLI interface:
 
-```
+```sh
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -
 ```
 
@@ -66,7 +66,7 @@ Size key specifies size of the image, as usually I keep all OpenFOAM versions on
 
 First mount point is created with `mkdir` command and then disk image mounted to the newly created mount point:
 
-```
+```sh
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 ```
@@ -75,7 +75,7 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 The source tar-ball is extracted to the cases sensitive file system:
 
-```
+```sh
 $ cd OpenFOAM
 $ tar xzf ~/OpenFOAM-2.X.Y.tgz
 ```
@@ -86,7 +86,7 @@ Sources will be extracted into `OpenFOAM-2.X.Y` folder (as they were packed so).
 
 As the patch should be applied in OpenFOAM-2.X.Y folder, first change folder with `cd` and the download patch into this folder.
 
-```
+```sh
 $ cd OpenFOAM-2.X.Y
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.X.Y.patch > OpenFOAM-2.X.Y.patch
 ```
@@ -95,7 +95,7 @@ $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOA
 
 Patch is applied with `git` command. One of the advantages of this way of patch application is `git`'s ability to set necessary FS flags on the files (for example `addr2line_mac.py` will be created by patch, `git` also will set executable flag on this file).
 
-```
+```sh
 $ git apply OpenFOAM-2.X.Y.patch
 ```
 
@@ -103,7 +103,7 @@ $ git apply OpenFOAM-2.X.Y.patch
 
 In general, if you just followed the guide and don't mind using described folder layout, you don't need to correct anything in `etc/bashrc`. Otherwise, you need to correct `etc/bashrc` file to correspond to source layout (I've removed compiler and library settings as the compiler is clang and folder layout of third party software can be determined automatically).
 
-```
+```sh
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ ./Allwmake > log.Allwmake 2>&1
 ```
