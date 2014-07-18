@@ -57,7 +57,7 @@ $ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.X.Y.tgz >
 IIRC there is a guide on [openfoamwiki.net](http://openfoamwiki.net) on how to create disk image with Disk utility. I think this way is long and error-prone, so I prefer to create images with CLI interface:
 
 ```sh
-$ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -
+$ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 ```
 
 Size key specifies size of the image, as usually I keep all OpenFOAM versions on one image, the size is rather large but as it is sparse image, its size will grow as necessary (for example size of disk image with 6 different OpenFOAM versions is around 6G). Type of the disk image is Sparse bundle as it is more convenient for backup software. Volume name is OpenFOAM, you can change it to anything you like. File system type is set with `-fs` flag, in the command it is just extended HFS, if you'd like, you can add J letter there to get journaling. And finally `-fsargs -s` supply `-s` option to `newfs` utility that forces it to create case sensitive file system.
@@ -114,4 +114,4 @@ Setting `WM_NCOMPPROC` environment variable instructs `wmake` to execute build i
 
 Time necessary for build depends on the processor and hard drive of your Mac. For my Core i5 2.3 GHz it's around 2 hours.
 
-After the build is finished you can [test your installation](Testing-installation) and add convenience bits to your [~/.profile](Post-configuration).
+After the build is finished you can [test your installation](Testing-installation) (if every things seems to be OK, you can delete `log.Allwmake` file) and add convenience bits to your [~/.profile](Post-configuration).
