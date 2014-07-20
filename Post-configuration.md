@@ -71,8 +71,8 @@ You can add more functions corresponding for the versions you'd like to use.
 
 This approach assumes you're using certain OpenFOAM version by default but then
 it allows you to switch between versions calling a function. If you'd like to
-utilize this variant of environment setup, you can download .openfoam.bash into
-home folder file and add `source $HOME/.openfoam.bash` to your
+utilize this variant of environment setup, you can download [openfoam-env-setup.sh](https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/files/openfoam-env-setup.sh) into
+home folder file and add `source $HOME/openfoam-env-setup.sh` to your
 `$HOME/.profile`.
 
 ## $FOAM_RUN folder
