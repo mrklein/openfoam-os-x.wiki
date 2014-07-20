@@ -33,18 +33,12 @@ Generic instructions are as follows:
 
 13. Add environment setup pieces in your `$HOME/.profile` file.
 
-## Instructions for specific versions
+## Guides for specific versions
 
 1. [OpenFOAM release + Homebrew](OpenFOAM release + Homebrew)
 2. [OpenFOAM git version + Homebrew](OpenFOAM git version + Homebrew)
 
-## Misc instructions
+## Misc guides
 
-1. [Creating disk image with case sensitive file system](Creating disk image with case sensitive file system)
 2. [Post-configuration](Post-configuration)
 3. [Testing installation](Testing installtion)
-
-## RFCs
-
-1. [Installation layout](Installation layout)
-2. [Disk image format](Disk image format)
