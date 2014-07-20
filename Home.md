@@ -1,7 +1,7 @@
 Generic instructions are as follows:
 
 1. Create disk image with **case sensitive** file system.  
-   `hdiutil create -size 4.4g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle`
+   `hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle`
 
 2. Mount created disk image into `$HOME/OpenFOAM`  
    `hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle`
