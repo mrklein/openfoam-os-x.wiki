@@ -41,4 +41,4 @@ Generic instructions are as follows:
 ## Misc guides
 
 2. [Post-configuration](Post-configuration)
-3. [Testing installation](Testing installtion)
+3. [Testing installation](Testing installation)
