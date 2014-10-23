@@ -37,7 +37,7 @@ $ mpiexec -np 4 icoFoam -parallel
 ## Right way
 
 Surely icoFoam solver can run fine. Even in parallel case. But there can be
-still problems with the installation. So actually the right way is to check you
+still problems with the installation. So actually the right way is to check your
 own cases (for example, this way my colleague discovered a problem with `clang`
 compiled `limitedLimitedCubic` scheme).
 
