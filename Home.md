@@ -35,7 +35,7 @@ Generic instructions are as follows:
 
 ## Guides for specific versions
 
-1. [OpenFOAM release + Homebrew](OpenFOAM release + Homebrew)
+1. [OpenFOAM release & Homebrew](OpenFOAM release & Homebrew)
 2. [OpenFOAM git version + Homebrew](OpenFOAM git version + Homebrew)
 
 ## Misc guides
