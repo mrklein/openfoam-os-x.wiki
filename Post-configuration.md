@@ -1,7 +1,7 @@
 ## Environment setup
 ### Why
 
-Surely after installation one can just keep terminal open and do everything in that only opened terminal with environment being set up. Or one can execute every time `source $HOME/OpenFOAM/OpenFOAM-2.X.Y/etc/bashrc` after firing up a terminal (also one needs to mount disk image after reboot). But it's sucks. It's easier to automate the process. Below is a parts of `~/.profile` file that can be copy-n-pasted to yours.
+Surely after installation one can just keep terminal open and do everything in that only opened terminal with environment being set up. Or one can execute every time `source $HOME/OpenFOAM/OpenFOAM-2.X.Y/etc/bashrc` after firing up a terminal (also one needs to mount disk image after reboot). But it sucks. It is easier to automate the process.
 
 ### Default version approach
 
@@ -29,6 +29,8 @@ if [ -f "$HOME/.OpenFOAM/OpenFOAM-release" ]; then
     fi
 fi
 ```
+
+You can copy-n-paste above snippet to your `~/.profile` and restart terminal.
 
 ### "Function" approach
 
