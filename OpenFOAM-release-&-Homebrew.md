@@ -12,7 +12,7 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
-Here is whole procedure, below it will be split in steps with comment.
+Here is whole procedure, below it will be split in steps with comments.
 
 ```sh
 $ brew tap homebrew/science
@@ -52,7 +52,7 @@ $ brew install cgal
 
 The first adds formulas from
 [Science](https://github.com/Homebrew/homebrew-science) repository (necessary
-for Scotch), all the other are just installation of the packages. Note, as
+for Scotch), all the others are just installation of the packages. Note, as
 Homebrew is constantly updated, certain installation flags can stop working,
 consult `brew info <package>` for valid ones.
 
@@ -97,7 +97,7 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 ## Extract sources
 
-The source tar-ball is extracted to the cases sensitive file system:
+The source tar-ball is extracted to the case-sensitive file system:
 
 ```sh
 $ cd OpenFOAM
@@ -131,7 +131,7 @@ $ git apply OpenFOAM-2.X.Y.patch
 
 In general, if you just followed the guide and don't mind using described
 folder layout, you don't need to correct anything in `etc/bashrc`. Otherwise,
-you need to correct `etc/bashrc` file to correspond to source layout (I've
+you need to change `etc/bashrc` file to correspond to your source layout (I've
 removed compiler and library settings as the compiler is clang and folder
 layout of third party software can be determined automatically).
 
