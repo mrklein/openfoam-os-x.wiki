@@ -42,3 +42,4 @@ Generic instructions are as follows:
 
 2. [Post-configuration](Post-configuration)
 3. [Testing installation](Testing installtion)
+4. [Resizing disk image](Resizing disk image)
