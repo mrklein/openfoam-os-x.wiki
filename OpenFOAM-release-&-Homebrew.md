@@ -3,11 +3,6 @@ This guide assumes you've got Homebrew package manager installed. If it is not
 so, install it following instructions at [http://brew.sh](http://brew.sh).
 
 ## Note 2
-As the guide is valid for several versions of OpenFOAM, I will denote parts of
-the files which depend on the version as 2.X.Y. Substitute X and Y according to
-selected version.
-
-## Note 3
 Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
@@ -20,16 +15,19 @@ $ brew install open-mpi --disable-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
+$ brew install metis
+$ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.X.Y.tgz > OpenFOAM-2.X.Y.tgz
+$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.3.1.tgz > OpenFOAM-2.3.1.tgz
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ tar xzf ~/OpenFOAM-2.X.Y.tgz
-$ cd OpenFOAM-2.X.Y
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.X.Y.patch > OpenFOAM-2.X.Y.patch
-$ git apply OpenFOAM-2.X.Y.patch
+$ tar xzf ~/OpenFOAM-2.3.1.tgz
+$ cd OpenFOAM-2.3.1
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.3.1.patch > OpenFOAM-2.3.1.patch
+$ git apply OpenFOAM-2.3.1.patch
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ ./Allwmake > log.Allwmake 2>&1
 ```
@@ -39,8 +37,9 @@ So, basically installation process can be split into following parts
 ## Install dependencies
 Basic version just needs [OpenMPI](http://open-mpi.org) and
 [Scotch](http://www.labri.fr/perso/pelegrin/scotch/) libraries, for certain
-operations on surfaces [CGAL](http://https://www.cgal.org) is needed. To
-install these dependencies the following commands are executed:
+operations on surfaces [CGAL](http://https://www.cgal.org) is needed. Also if
+you would like to have METIS decomposition method, you need this
+library. To install these dependencies the following commands are executed:
 
 ```sh
 $ brew tap homebrew/science
@@ -48,6 +47,9 @@ $ brew install open-mpi --disable-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
+$ brew install metis
+$ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 ```
 
 The first adds formulas from
@@ -62,7 +64,7 @@ As release sources come packed in tarballs one can safely download them to case
 insensitive file system with
 
 ```sh
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.X.Y.tgz > OpenFOAM-2.X.Y.tgz
+$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.3.1.tgz > OpenFOAM-2.3.1.tgz
 ```
 
 ## Create disk image
@@ -101,19 +103,19 @@ The source tar-ball is extracted to the case-sensitive file system:
 
 ```sh
 $ cd OpenFOAM
-$ tar xzf ~/OpenFOAM-2.X.Y.tgz
+$ tar xzf ~/OpenFOAM-2.3.1.tgz
 ```
 
-Sources will be extracted into `OpenFOAM-2.X.Y` folder (as they were packed so).
+Sources will be extracted into `OpenFOAM-2.3.1` folder (as they were packed so).
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-2.X.Y folder, first change folder
+As the patch should be applied in OpenFOAM-2.3.1 folder, first change folder
 with `cd` and the download patch into this folder.
 
 ```sh
-$ cd OpenFOAM-2.X.Y
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.X.Y.patch > OpenFOAM-2.X.Y.patch
+$ cd OpenFOAM-2.3.1
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.3.1.patch > OpenFOAM-2.3.1.patch
 ```
 
 ## Apply patch
@@ -124,7 +126,7 @@ example `addr2line_mac.py` will be created by patch, `git` also will set
 executable flag on this file).
 
 ```sh
-$ git apply OpenFOAM-2.X.Y.patch
+$ git apply OpenFOAM-2.3.1.patch
 ```
 
 ## Build OpenFOAM

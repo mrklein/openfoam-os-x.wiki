@@ -3,11 +3,6 @@ This guide assumes you've got Homebrew package manager installed. If it is not
 so, install it following instructions at [http://brew.sh](http://brew.sh).
 
 ## Note 2
-As the guide is valid for several versions of OpenFOAM, I will denote parts of
-the files which depend on the version as 2.N.x. Substitute N according to
-selected version.
-
-## Note 3
 Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
@@ -20,15 +15,18 @@ $ brew install open-mpi --disable-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
+$ brew install metis
+$ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-2.N.x.git
-$ cd OpenFOAM-2.N.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.N.x.patch > OpenFOAM-2.N.x.patch
-$ git apply OpenFOAM-2.N.x.patch
+$ git clone git@github.com:OpenFOAM/OpenFOAM-2.3.x.git
+$ cd OpenFOAM-2.3.x
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.3.x.patch > OpenFOAM-2.3.x.patch
+$ git apply OpenFOAM-2.3.x.patch
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ ./Allwmake > log.Allwmake 2>&1
 ```
@@ -47,6 +45,9 @@ $ brew install open-mpi --disable-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
+$ brew install metis
+$ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 ```
 
 The first adds formulas from
@@ -90,19 +91,19 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 ```sh
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-2.N.x.git
+$ git clone git@github.com:OpenFOAM/OpenFOAM-2.3.x.git
 ```
 
-Sources will be checked out into `OpenFOAM-2.N.x` folder.
+Sources will be checked out into `OpenFOAM-2.3.x` folder.
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-2.N.x folder, first change folder
+As the patch should be applied in OpenFOAM-2.3.x folder, first change folder
 with `cd` and the download patch into this folder.
 
 ```sh
-$ cd OpenFOAM-2.N.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.N.x.patch > OpenFOAM-2.N.x.patch
+$ cd OpenFOAM-2.3.x
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.3.x.patch > OpenFOAM-2.3.x.patch
 ```
 
 ## Apply patch
@@ -113,7 +114,7 @@ example `addr2line_mac.py` will be created by patch, `git` also will set
 executable flag on this file).
 
 ```sh
-$ git apply OpenFOAM-2.N.x.patch
+$ git apply OpenFOAM-2.3.x.patch
 ```
 
 ## Build OpenFOAM
