@@ -1,5 +1,5 @@
 Recommended installation method for the project is described in
-openfoamwiki[http://openfoamwiki.net/index.php/Installation/Linux/foam-extend-3.1#Installing_on_Apple_with_sparse_image]
+[openfoamwiki](http://openfoamwiki.net/index.php/Installation/Linux/foam-extend-3.1#Installing_on_Apple_with_sparse_image)
 (though in Linux section). Below is just a result of a long weekend.
 
 The patch appeared as usual due to desire to manage third party software with
