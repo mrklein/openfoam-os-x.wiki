@@ -95,6 +95,7 @@ $ brew install boost --without-single --with-mpi
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install hwloc
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/mesquite.rb
 ```
