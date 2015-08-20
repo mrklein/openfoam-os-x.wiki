@@ -25,8 +25,8 @@ necessary, and finally set up the environment:
 
 ```sh
 if [ -f "$HOME/.OpenFOAM/OpenFOAM-release" ]; then
-    FOAM_DISK_IMAGE=${FOAM_DISK_IMAGE:-"HOME/OpenFOAM.sparsebundle"}
-    FOAM_MOUNT_POINT=${FOAM_MOUNT_POINT:-"HOME/OpenFOAM"}
+    FOAM_DISK_IMAGE=${FOAM_DISK_IMAGE:-"$HOME/OpenFOAM.sparsebundle"}
+    FOAM_MOUNT_POINT=${FOAM_MOUNT_POINT:-"$HOME/OpenFOAM"}
     FOAM_VERSION=$(cat $HOME/.OpenFOAM/OpenFOAM-release)
     if [ ! -f "$HOME/OpenFOAM/OpenFOAM-$FOAM_VERSION/etc/bashrc" ]; then
         hdiutil attach -quiet -mountpoint "$FOAM_MOUNT_POINT" "$FOAM_DISK_IMAGE" &&
