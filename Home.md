@@ -19,9 +19,7 @@ Generic instructions are as follows:
 7. Apply patch  
    `git apply OpenFOAM-2.x.x.patch`
 
-8. Edit `etc/bashrc` file to correspond to the desired installation layout. In
-   general, if you're installing OpenFOAM in $HOME/OpenFOAM, you don't need
-   actually to change anything.
+8. Create preferences file `prefs.sh` in `$HOME/.OpenFOAM`
 
 9. Issue `source etc/bashrc` command to set up environment.
 
@@ -31,7 +29,7 @@ Generic instructions are as follows:
 
 12. Test installation.
 
-13. Add environment setup pieces in your `$HOME/.profile` file.
+13. Add environment setup pieces to your `$HOME/.profile` file.
 
 ## Guides for specific versions
 

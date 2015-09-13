@@ -7,7 +7,9 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
-Here is whole procedure, below it will be split in steps with comment.
+Here is whole procedure, below it will be split in steps with comment. OpenFOAM
+version in commands is denoted as `2.B.x` (since git version
+always has x as a last letter in version).
 
 ```sh
 $ brew tap homebrew/science
@@ -23,11 +25,16 @@ $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsarg
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-2.3.x.git
-$ cd OpenFOAM-2.3.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.3.x.patch > OpenFOAM-2.3.x.patch
-$ git apply OpenFOAM-2.3.x.patch
-$ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
+$ git clone git@github.com:OpenFOAM/OpenFOAM-2.B.x.git
+$ cd OpenFOAM-2.B.x
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.B.x-commit.patch > OpenFOAM-2.B.x-commit.patch
+$ git apply OpenFOAM-2.B.x-commit.patch
+$ mkdir -p $HOME/.OpenFOAM
+$ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
+$ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
+$ source etc/bashrc
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
@@ -91,48 +98,63 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 ```sh
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-2.3.x.git
+$ git clone git@github.com:OpenFOAM/OpenFOAM-2.B.x.git
 ```
 
-Sources will be checked out into `OpenFOAM-2.3.x` folder.
+Sources will be checked out into `OpenFOAM-2.B.x` folder. Since checkout process
+creates source tree, this operation should be done on *case-sensitive* file
+system (i.e. which was first created on disk image and after mounter into
+`$HOME/OpenFOAM`).
 
 ## Download patch
 
 As the patch should be applied in OpenFOAM-2.3.x folder, first change folder
-with `cd` and the download patch into this folder.
+with `cd` and the download patch into this folder. Since git version source
+tree is constantly evolving, I have decided to add commit SHA1 to the patch file
+name, to keep information about the state of source tree for which patch was
+created. In addition to substitution of `B` letter, you need to substitute
+`commit` part of the file name. I.e. for `OpenFOAM-2.4.x-8685344.patch` `B` is
+`4` and `commit` is `8685344`.
 
 ```sh
-$ cd OpenFOAM-2.3.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.3.x.patch > OpenFOAM-2.3.x.patch
+$ cd OpenFOAM-2.B.x
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.B.x-commit.patch > OpenFOAM-2.B.x-commit.patch
 ```
 
 ## Apply patch
 
 Patch is applied with `git` command. One of the advantages of this way of patch
-application is `git`'s ability to set necessary FS flags on the files (for
-example `addr2line_mac.py` will be created by patch, `git` also will set
-executable flag on this file).
+application is `git`'s ability to set necessary FS flags on the files.
+`<commit>` part in the commands below should be replaced with the number from
+the patch file name (like described in previous section).
 
 ```sh
-$ git apply OpenFOAM-2.3.x.patch
+$ git checkout <commit>
+$ git apply OpenFOAM-2.B.x.patch
 ```
 
 ## Build OpenFOAM
 
-In general, if you just followed the guide and don't mind using described
-folder layout, you don't need to correct anything in `etc/bashrc`. Otherwise,
-you need to correct `etc/bashrc` file to correspond to source layout (I've
-removed compiler and library settings as the compiler is clang and folder
-layout of third party software can be determined automatically).
+Before you start build of OpenFOAM, you need to correct certain settings in
+accordance to your environment. Earlier in this guide I have suggested editing
+`etc/bashrc` file, yet it is much easier to have preference file
+`~/.OpenFOAM/prefs.sh` instead. If you already have this file, skip the part
+witch `echo`s.
+
 
 ```sh
+$ mkdir -p $HOME/.OpenFOAM
+$ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
+$ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
-The first command sets up environment, the second starts build process. Scripts
-output is redirected into `log.Allwmake` file. If anything goes wrong, error
-can be found and analyzed using this log file.
+First five commands create preferences, 6th sets up environment variables, and
+finally last command starts build process. Build output goes to `log.Allwmake`
+file. So if anything goes wrong, this file should be checked for the error.
 
 Setting `WM_NCOMPPROC` environment variable instructs `wmake` to execute build
 in parallel. This can significantly accelerate the process.
