@@ -37,8 +37,17 @@ if [ -f "$HOME/.OpenFOAM/OpenFOAM-release" ]; then
 fi
 ```
 
-You can copy-n-paste above snippet to your `$HOME/.profile` and restart
-terminal.
+You can copy-n-paste above snippet to your `$HOME/.profile` and restart terminal.
+
+Note, you could have another bash initialization files in your home folder, which have higher priority than `.profile`. Here is an excerpt from bash manual page (bold is mine):
+
+> When bash is invoked as an interactive login shell, or as a  non-interactive  shell
+> with  the  --login  option,  it  first  reads  and  executes commands from the file
+> /etc/profile, if  that  file  exists.   After  reading  that  file,  it  looks  for
+> ~/**.bash_profile**,  ~/**.bash_login**,  and ~/.profile, **in that order, and reads and executes commands from the first one that exists and  is  readable**.   The  --noprofile
+> option may be used when the shell is started to inhibit this behavior.
+
+If this is the case, add above piece of code to the initialization file you have.
 
 ### "Function" approach
 
