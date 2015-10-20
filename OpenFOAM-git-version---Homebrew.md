@@ -108,12 +108,12 @@ system (i.e. which was first created on disk image and after mounter into
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-2.3.x folder, first change folder
-with `cd` and the download patch into this folder. Since git version source
+As the patch should be applied in OpenFOAM-2.B.x folder, first change folder
+with `cd` and then download patch into this folder. Since git version source
 tree is constantly evolving, I have decided to add commit SHA1 to the patch file
 name, to keep information about the state of source tree for which patch was
-created. In addition to substitution of `B` letter, you need to substitute
-`commit` part of the file name. I.e. for `OpenFOAM-2.4.x-8685344.patch` `B` is
+created. So in addition to substitution of `B` letter, you need to substitute
+`commit` part of the file name, i.e. for `OpenFOAM-2.4.x-8685344.patch` `B` is
 `4` and `commit` is `8685344`.
 
 ```sh
@@ -148,7 +148,7 @@ $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
-$ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
+$ source etc/bashrc
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
