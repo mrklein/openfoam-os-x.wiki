@@ -3,7 +3,7 @@
 
 Surely after installation one can just keep terminal open and do everything in
 that only opened terminal with environment being set up. Or one can execute
-every time `source $HOME/OpenFOAM/OpenFOAM-2.X.Y/etc/bashrc` after firing up
+every time `source $HOME/OpenFOAM/OpenFOAM-2.B.C/etc/bashrc` after firing up
 a terminal (also one needs to mount disk image after reboot). But it is easier
 to automate the process.
 
@@ -17,7 +17,7 @@ First you create a file with a version number:
 
 ```sh
 $ mkdir -p $HOME/.OpenFOAM
-$ echo '2.X.Y' > $HOME/.OpenFOAM/OpenFOAM-release
+$ echo '2.B.C' > $HOME/.OpenFOAM/OpenFOAM-release
 ```
 
 and the code below will read file, check if disk image is mounted, mount it if
@@ -68,8 +68,8 @@ mount_disk_image () {
 }
 
 ofxxx () {
-    local version=$1
-    local foam_mount_point=$HOME/OpenFOAM
+    local version="$1"
+    local foam_mount_point="$HOME/OpenFOAM"
     [ ! -f "$foam_mount_point/OpenFOAM-$version/etc/bashrc" ] && mount_disk_image
     [ -n "$WM_PROJECT" ] && . $WM_PROJECT_DIR/etc/config/unset.sh
     if [ -f "$foam_mount_point/OpenFOAM-$version/etc/bashrc" ]; then
@@ -86,7 +86,11 @@ of22x () {
 }
 
 of230 () {
-    ofxxx '2.2.x'
+    ofxxx '2.3.0'
+}
+
+of23x () {
+    ofxxx '2.3.x'
 }
 ```
 
@@ -104,14 +108,14 @@ into home folder file and add `source $HOME/openfoam-env-setup.sh` to your
 
 ## $FOAM_RUN folder
 
-As in general there is no need in case sensitive file system for case files,
-one can move `$FOAM_RUN` (`$HOME/OpenFOAM/user-2.X.Y/run`) folder from disk
+As _in general_ there is no need in case sensitive file system for case files,
+one can move `$FOAM_RUN` (`$HOME/OpenFOAM/user-2.B.C/run`) folder from disk
 image to anywhere else (ex. Documents folder) and then create symlink. After
 you've set up environment, you can run the following commands:
 
 ```sh
 $ mkdir -p $FOAM_RUN
 $ mkdir -p $HOME/Documents/OpenFOAM
-$ mv $HOME/OpenFOAM/user-2.X.Y/run $HOME/Documents/OpenFOAM/run-2.X.Y
-$ ln -s $HOME/Documents/OpenFOAM/run-2.X.Y $FOAM_RUN
+$ mv $HOME/OpenFOAM/user-2.B.C/run $HOME/Documents/OpenFOAM/run-2.B.C
+$ ln -s $HOME/Documents/OpenFOAM/run-2.B.C $FOAM_RUN
 ```
