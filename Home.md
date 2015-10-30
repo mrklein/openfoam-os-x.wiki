@@ -23,7 +23,7 @@ Generic instructions are as follows:
 
 9. Issue `source etc/bashrc` command to set up environment.
 
-10. Increase maximum number of open files (necessary for creation of certain lnInclude folders)
+10. Increase maximum number of open files (necessary for creation of certain lnInclude folders)  
     `ulimit -n 8912`
 
 10. Execute `Allwmake` script.
