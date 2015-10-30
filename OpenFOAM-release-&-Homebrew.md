@@ -36,6 +36,7 @@ $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
+$ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
@@ -149,10 +150,11 @@ $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
+$ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
-First five commands create preferences, 6th sets up environment variables, and
+First five commands create preferences, 6th sets up environment variables, 7th increases maximum number of open file for a process, which is necessary for certain lnInclude folders, and
 finally last command starts build process. Build output goes to `log.Allwmake`
 file. So if anything goes wrong, this file should be checked for the error.
 
