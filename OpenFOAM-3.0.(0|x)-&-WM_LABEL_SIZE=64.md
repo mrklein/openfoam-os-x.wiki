@@ -1,0 +1,1 @@
+WM_LABEL_SIZE=64 is new feature of 3.0.0, allowing to have large meshes (I guess). Compiling this version of Scotch and METIS decomposition method requires underlying libraries compiled with support of 64-bit indexes.
