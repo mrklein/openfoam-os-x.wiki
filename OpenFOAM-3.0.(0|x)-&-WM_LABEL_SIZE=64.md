@@ -1,4 +1,4 @@
-`WM_LABEL_SIZE=64` is new feature of 3.0.0 release, allowing to have large meshes. Compiling this version of Scotch and METIS decomposition method requires underlying libraries compiled with support of 64-bit indices. Since it is even not an option with current formulae, guess, Homebrew community is not quite interested in this kind of build. So I created keg-only formulae (scotch64 and metis64), which can be installed along with usual scotch and metis.
+`WM_LABEL_SIZE=64` is new feature of 3.0.0 release, allowing to have large meshes. Compiling this version of Scotch and METIS decomposition methods requires underlying libraries compiled with support of 64-bit indices. Since it is even not an option with current formulae, guess, Homebrew community is not quite interested in this kind of build. So I created keg-only formulae (scotch64 and metis64), which can be installed along with usual scotch and metis.
 
 To install these formulae use complete URLs, i.e.
 
