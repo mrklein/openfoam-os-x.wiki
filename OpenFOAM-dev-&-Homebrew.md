@@ -1,5 +1,5 @@
 ## Note 1
-This guide is a slightly modified version of  [[OpenFOAM git version + Homebrew|OpenFOAM-git-version---Homebrew]].
+This guide is a slightly modified version of  [[OpenFOAM git version & Homebrew|OpenFOAM-git-version-&-Homebrew]].
 
 The whole procedure is not so different:
 
