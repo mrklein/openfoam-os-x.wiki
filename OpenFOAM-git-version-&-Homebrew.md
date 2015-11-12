@@ -8,7 +8,7 @@ the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
 Here is whole procedure, below it will be split in steps with comment. OpenFOAM
-version in commands is denoted as `2.B.x` (since git version
+version in commands is denoted as `A.B.x` (since git version
 always has x as a last letter in version).
 
 ```sh
@@ -25,10 +25,10 @@ $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsarg
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-2.B.x.git
-$ cd OpenFOAM-2.B.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.B.x-commit.patch > OpenFOAM-2.B.x-commit.patch
-$ git apply OpenFOAM-2.B.x-commit.patch
+$ git clone git@github.com:OpenFOAM/OpenFOAM-A.B.x.git
+$ cd OpenFOAM-A.B.x
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x-commit.patch > OpenFOAM-A.B.x-commit.patch
+$ git apply OpenFOAM-A.B.x-commit.patch
 $ mkdir -p $HOME/.OpenFOAM
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
@@ -99,27 +99,27 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 ```sh
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-2.B.x.git
+$ git clone git@github.com:OpenFOAM/OpenFOAM-A.B.x.git
 ```
 
-Sources will be checked out into `OpenFOAM-2.B.x` folder. Since checkout process
+Sources will be checked out into `OpenFOAM-A.B.x` folder. Since checkout process
 creates source tree, this operation should be done on *case-sensitive* file
 system (i.e. which was first created on disk image and after mounter into
 `$HOME/OpenFOAM`).
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-2.B.x folder, first change folder
+As the patch should be applied in OpenFOAM-A.B.x folder, first change folder
 with `cd` and then download patch into this folder. Since git version source
 tree is constantly evolving, I have decided to add commit SHA1 to the patch file
 name, to keep information about the state of source tree for which patch was
-created. So in addition to substitution of `B` letter, you need to substitute
-`commit` part of the file name, i.e. for `OpenFOAM-2.4.x-8685344.patch` `B` is
-`4` and `commit` is `8685344`.
+created. So in addition to substitution of `A` and `B` letters, you need to substitute
+`commit` part of the file name, i.e. for `OpenFOAM-2.4.x-8685344.patch` `A` is 2, `B` is
+`4`, and `commit` is `8685344`.
 
 ```sh
-$ cd OpenFOAM-2.B.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.B.x-commit.patch > OpenFOAM-2.B.x-commit.patch
+$ cd OpenFOAM-A.B.x
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x-commit.patch > OpenFOAM-A.B.x-commit.patch
 ```
 
 ## Apply patch
@@ -131,7 +131,7 @@ the patch file name (like described in previous section).
 
 ```sh
 $ git checkout <commit>
-$ git apply OpenFOAM-2.B.x.patch
+$ git apply OpenFOAM-A.B.x.patch
 ```
 
 ## Build OpenFOAM
