@@ -12,7 +12,7 @@ Generic instructions are as follows:
 4. Install software dependencies (such as [OpenMPI](http://open-mpi.org) and
    [Scotch](http://www.labri.fr/perso/pelegrin/scotch/)).
 
-5. Go to $HOME/OpenFOAM/OpenFOAM-2.B.C (where B.C corresponds to selected version)
+5. Go to $HOME/OpenFOAM/OpenFOAM-A.B.C (where A.B.C corresponds to selected version)
 
 6. Download patch for selected version
 
