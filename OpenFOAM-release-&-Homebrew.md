@@ -8,7 +8,7 @@ the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
 Here is whole procedure, below it will be split in steps with comments. Version
-of the software is denoted as 2.B.C, substitute B and C according to the
+of the software is denoted as A.B.C, substitute A, B, and C according to the
 version you are installing.
 
 ```sh
@@ -21,15 +21,15 @@ $ brew install metis
 $ brew install parmetis
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.B.C.tgz > OpenFOAM-2.B.C.tgz
+$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-A.B.C.tgz > OpenFOAM-A.B.C.tgz
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
 $ tar xzf ~/OpenFOAM-2.B.C.tgz
 $ cd OpenFOAM-2.B.C
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.B.C.patch > OpenFOAM-2.B.C.patch
-$ git apply OpenFOAM-2.B.C.patch
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.C.patch > OpenFOAM-A.B.C.patch
+$ git apply OpenFOAM-A.B.C.patch
 $ mkdir -p $HOME/.OpenFOAM
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
@@ -72,7 +72,7 @@ As release sources come packed in tarballs one can safely download them to case
 insensitive file system with
 
 ```sh
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-2.B.C.tgz > OpenFOAM-2.B.C.tgz
+$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-A.B.C.tgz > OpenFOAM-A.B.C.tgz
 ```
 
 ## Create disk image
@@ -111,19 +111,19 @@ The source tar-ball is extracted to the case-sensitive file system:
 
 ```sh
 $ cd OpenFOAM
-$ tar xzf ~/OpenFOAM-2.B.C.tgz
+$ tar xzf ~/OpenFOAM-A.B.C.tgz
 ```
 
-Sources will be extracted into `OpenFOAM-2.B.C` folder (as they were packed so).
+Sources will be extracted into `OpenFOAM-A.B.C` folder (as they were packed so).
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-2.B.C folder, first change folder
+As the patch should be applied in OpenFOAM-A.B.C folder, first change folder
 with `cd` and the download patch into this folder.
 
 ```sh
-$ cd OpenFOAM-2.B.C
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-2.B.C.patch > OpenFOAM-2.B.C.patch
+$ cd OpenFOAM-A.B.C
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.C.patch > OpenFOAM-A.B.C.patch
 ```
 
 ## Apply patch
@@ -132,7 +132,7 @@ Patch is applied with `git` command. One of the advantages of this way of patch
 application is `git`'s ability to set necessary FS flags on the files.
 
 ```sh
-$ git apply OpenFOAM-2.B.C.patch
+$ git apply OpenFOAM-A.B.C.patch
 ```
 
 ## Build OpenFOAM
