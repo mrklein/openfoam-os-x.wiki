@@ -25,7 +25,7 @@ $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsarg
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-A.B.x.git
+$ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
 $ cd OpenFOAM-A.B.x
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x-commit.patch > OpenFOAM-A.B.x-commit.patch
 $ git apply OpenFOAM-A.B.x-commit.patch
