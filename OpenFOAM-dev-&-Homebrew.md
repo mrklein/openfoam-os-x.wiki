@@ -18,7 +18,7 @@ $ mkdir -p OpenFOAM
 $ mkdir -p .OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-dev.git
+$ git clone https://github.com/OpenFOAM/OpenFOAM-dev.git
 $ git checkout 40310a5
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-40310a5.patch > OpenFOAM-dev.patch
 $ git apply OpenFOAM-dev.patch
