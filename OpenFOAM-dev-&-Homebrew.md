@@ -1,6 +1,10 @@
 ## Note 1
 This guide is a slightly modified version of  [[OpenFOAM git version & Homebrew|OpenFOAM-git-version-&-Homebrew]].
 
+## Note 2
+
+`<commit>` is time-dependent variable, substitute current value taken from patch file name.
+
 The whole procedure is not so different:
 
 ```sh
@@ -19,9 +23,10 @@ $ mkdir -p .OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
 $ git clone https://github.com/OpenFOAM/OpenFOAM-dev.git
-$ git checkout 40310a5
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-40310a5.patch > OpenFOAM-dev.patch
-$ git apply OpenFOAM-dev.patch
+$ git checkout <commit>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-<commit>.patch > OpenFOAM-dev-<commit>.patch
+$ git checkout -b local-install <commit>
+$ git apply OpenFOAM-dev-<commit>.patch
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
@@ -66,15 +71,15 @@ The first command creates disk image with the size 8.3g and name `OpenFOAM.spars
 ```sh
 $ cd OpenFOAM
 $ git clone git@github.com:OpenFOAM/OpenFOAM-dev.git
-$ git checkout 40310a5
+$ git checkout -b local-install <commit>
 ```
 
 Since OpenFOAM source layout is case-sensitive, they should be cloned onto newly created disk image. So first you go to folder where you mounted disk image and then issue `git clone` command. The last command checks out source tree state for which patch was created.
 
 ## Download and apply patch
 ```sh
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-40310a5.patch > OpenFOAM-dev.patch
-$ git apply OpenFOAM-dev.patch
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-<commit>.patch > OpenFOAM-dev-<commit>.patch
+$ git apply OpenFOAM-dev-<commit>.patch
 ```
 
 This part is self-explanatory.
