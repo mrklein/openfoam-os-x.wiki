@@ -131,8 +131,8 @@ application is `git`'s ability to set necessary FS flags on the files.
 the patch file name (like described in previous section).
 
 ```sh
-$ git checkout <commit>
-$ git apply OpenFOAM-A.B.x.patch
+$ git checkout -b local-install <commit>
+$ git apply OpenFOAM-A.B.x-commit.patch
 ```
 
 ## Build OpenFOAM
