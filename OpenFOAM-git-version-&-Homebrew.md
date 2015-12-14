@@ -28,6 +28,7 @@ $ cd OpenFOAM
 $ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
 $ cd OpenFOAM-A.B.x
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x-commit.patch > OpenFOAM-A.B.x-commit.patch
+$ git checkout -b local-install <commit>
 $ git apply OpenFOAM-A.B.x-commit.patch
 $ mkdir -p $HOME/.OpenFOAM
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
