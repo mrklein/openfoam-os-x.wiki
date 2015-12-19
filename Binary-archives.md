@@ -12,9 +12,11 @@ So to install "binary" version of software you still need to...
 
 4. Extract archive into your OpenFOAM folder.
 
-5. Use installation.
+5. Create lnInclude folders, so include paths are valid, `coded` things work as expected, and you can build your own solvers.
 
-In the terms of shell commands installation process looks like (put desired version instead of 2.4.0):
+6. Use installation.
+
+In the terms of shell commands installation process looks like (put desired version instead of A.B.C):
 
 ```sh
 $ brew tap homebrew/science
@@ -32,7 +34,7 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
 ```
 
-At this point you have disk image with case sensitive file system mounted at $HOME/OpenFOAM. Then you either download source archive and extract it:
+At this point you have disk image with case sensitive file system mounted at $HOME/OpenFOAM. Then either download source archive and extract it:
 
 ```sh
 $ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-A.B.C.tgz > OpenFOAM-A.B.C.tgz
@@ -40,13 +42,13 @@ $ tar xzf OpenFOAM-A.B.C.tgz
 $ rm OpenFOAM-A.B.C.tgz
 ```
 
-or just clone sources from git repository:
+or clone sources from git repository:
 
 ```sh
 $ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
 ```
 
-Then you apply patch to the downloaded source
+Then apply patch to the downloaded source
 
 ```sh
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x.patch > OpenFOAM-A.B.x-commit.patch
@@ -63,8 +65,17 @@ $ git apply OpenFOAM-A.B.x-commit.patch
 
 if you are installing git-version.
 
-Then you download binary archive from Github. Template of the name of the archive is v<OF version>-r<Darwin kernel release>[-ls<WM_LABEL_SIZE>]-<compilation option>.tar.bz2, where <OF version> is OpenFOAM version you are installing, <Darwin kernel release> is output of `uname -r`, <WM_LABEL_SIZE> is available only in version 3.0.0 and above and directly correspond to the value of the environment variable; finally <compilation option> is one of the following: opt, debug, prof. Though since binaries are byproduct of compilation testing, usually only opt variant is available.
+Then download binary archive from Github and extract it. Template of the name of the archive is v<OF version>-r<Darwin kernel release>[-ls<WM_LABEL_SIZE>]-<compilation option>.tar.bz2, where <OF version> is OpenFOAM version you are installing, <Darwin kernel release> is output of `uname -r`, <WM_LABEL_SIZE> is available only in version 3.0.0 and above and directly correspond to the value of the environment variable; finally <compilation option> is one of the following: opt, debug, prof. Though since binaries are byproduct of compilation testing, usually only opt variant is available.
 
 ```sh
-$ wget -c https://github.com/mrklein/openfoam-os-x/releases/download/v0.6.2/<selected version>.tar.bz2
+$ curl -L https://github.com/mrklein/openfoam-os-x/releases/download/v0.6.2/vA.B.C-r15.2.0-ls32-opt.tar.bz2 > vA.B.C-r15.2.0-ls32-opt.tar.bz2
+$ tar xjf vA.B.C-r15.2.0-ls32-opt.tar.bz2
 ```
+
+At this point you have patched source tree for compilation and pre-compiled binaries. So the last thing is to create `lnInclude` folders in `src` and `applications`, this is done with
+
+```sh
+$ wmakeLnIncludeAll src applications
+```
+
+command.
