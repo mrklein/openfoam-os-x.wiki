@@ -51,8 +51,8 @@ $ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
 Then apply patch to the downloaded source
 
 ```sh
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x.patch > OpenFOAM-A.B.x-commit.patch
-$ git apply OpenFOAM-A.B.x-commit.patch
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.C.patch > OpenFOAM-A.B.C.patch
+$ git apply OpenFOAM-A.B.C.patch
 ```
 
 if you are installing release, or
