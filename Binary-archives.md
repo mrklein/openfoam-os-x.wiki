@@ -1,3 +1,9 @@
+## Note
+
+The guide still assumes that you use Homebrew to manage third party software. Maybe in the future I also pack dependencies in the archives and there will be no need in package manager.
+
+## Installation
+
 From time to time I think it is awful to install Homebrew, then install third party packages (OpenMPI, boost, etc), then wait 2 hour for OpenFOAM being compiled and then finally run icoFoam to check that compilation was not quite successful. In fact the first part of installation usually takes 10 minutes, yet the last is 2-3 hours long.
 
 So to avoid the step with compilation I have decided to upload archives of binaries that were produced during compilation.
@@ -72,10 +78,39 @@ $ curl -L https://github.com/mrklein/openfoam-os-x/releases/download/v0.6.2/vA.B
 $ tar xjf vA.B.C-r15.2.0-ls32-opt.tar.bz2
 ```
 
-At this point you have patched source tree for compilation and pre-compiled binaries. So the last thing is to create `lnInclude` folders in `src` and `applications`, this is done with
+At this point you have patched source tree for compilation of your own extensions and pre-compiled binaries. The last thing is to create `lnInclude` folders in `src` and `applications`, this is done with
 
 ```sh
 $ wmakeLnIncludeAll src applications
 ```
 
 command.
+
+## Technical details
+
+On OS X paths to libraries are compiled into binaries, for example:
+
+```sh
+$ otool -L chtMultiRegionSimpleFoam
+chtMultiRegionSimpleFoam:
+	$FOAM_LIBBIN/openmpi-system/libPstream.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libfiniteVolume.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libcompressibleTransportModels.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libfluidThermophysicalModels.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libsolidThermo.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libspecie.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libturbulenceModels.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libcompressibleTurbulenceModels.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libradiationModels.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libfvOptions.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libregionModels.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libsampling.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libmeshTools.dylib (compatibility version 0.0.0, current version 0.0.0)
+	$FOAM_LIBBIN/libOpenFOAM.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1226.10.1)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 120.1.0)
+```
+ 
+and there is `DYLD_LIBRARY_PATH` environment variable with a list of folders where dynamic loader looks for libraries BEFORE it tries to load library from compiled-in path. So to make binaries movable from user to user we just need to remove $FOAM_LIBBIN part from paths in libraries and binaries. To do this `install_name_tool` utility is used.
+
+To automate the procedure (create backup of platforms folder, strip paths, and create archives) I have written https://github.com/mrklein/openfoam-os-x/blob/master/files/strip_binaries.py script.
