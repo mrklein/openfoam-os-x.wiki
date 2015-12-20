@@ -6,11 +6,11 @@ The guide still assumes that you use Homebrew to manage third party software. Ma
 
 From time to time I think it is awful to install Homebrew, then install third party packages (OpenMPI, boost, etc), then wait 2 hour for OpenFOAM being compiled and then finally run icoFoam to check that compilation was not quite successful. In fact the first part of installation usually takes 10 minutes, yet the last is 2-3 hours long.
 
-So to avoid the step with compilation I have decided to upload archives of binaries that were produced during compilation.
+So to avoid the step with compilation I have decided to upload archives of binaries that were produced during test compilation that I run to check patches.
 
-So to install "binary" version of software you still need to...
+To install "binary" version of software you still need to...
 
-1. Create disk image with case sensitive file system. Though binaries names are in general case-insensitive, you need source to use certain features and compile own solvers/utilities.
+1. Create disk image with case sensitive file system. Though binaries names are in general case-insensitive, you need source to use certain features and compile own solvers/utilities, and as you know source code naming scheme is case-sensitive.
 
 2. Download OpenFOAM sources. Depending on the version you would like to install it is either downloading source tarball from <openfoam.org> or checking out sources from git repository.
 
@@ -57,6 +57,7 @@ $ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
 Then apply patch on the downloaded source
 
 ```sh
+$ cd OpenFOAM-A.B.C
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.C.patch > OpenFOAM-A.B.C.patch
 $ git apply OpenFOAM-A.B.C.patch
 ```
@@ -64,6 +65,7 @@ $ git apply OpenFOAM-A.B.C.patch
 if you are installing release, or
 
 ```sh
+$ cd OpenFOAM-A.B.x
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x-commit.patch > OpenFOAM-A.B.x-commit.patch
 $ git checkout -b local-install <commit>
 $ git apply OpenFOAM-A.B.x-commit.patch
