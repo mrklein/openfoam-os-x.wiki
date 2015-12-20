@@ -54,7 +54,7 @@ or clone sources from git repository:
 $ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
 ```
 
-Then apply patch to the downloaded source
+Then apply patch on the downloaded source
 
 ```sh
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.C.patch > OpenFOAM-A.B.C.patch
@@ -71,7 +71,7 @@ $ git apply OpenFOAM-A.B.x-commit.patch
 
 if you are installing git-version.
 
-Then download binary archive from Github and extract it. Template of the name of the archive is v<OF version>-r<Darwin kernel release>[-ls<WM_LABEL_SIZE>]-<compilation option>.tar.bz2, where <OF version> is OpenFOAM version you are installing, <Darwin kernel release> is output of `uname -r`, <WM_LABEL_SIZE> is available only in version 3.0.0 and above and directly correspond to the value of the environment variable; finally <compilation option> is one of the following: opt, debug, prof. Though since binaries are byproduct of compilation testing, usually only opt variant is available.
+Then download binary archive from Github and extract it. Template of the name of the archive is `v<OF version>-r<Darwin kernel release>[-ls<WM_LABEL_SIZE>]-<compilation option>.tar.bz2`, where `<OF version>` is OpenFOAM version you are installing, `<Darwin kernel release>` is output of `uname -r`, `<WM_LABEL_SIZE>` is available only in version 3.0.0 and above and directly correspond to the value of the environment variable; finally `<compilation option>` is one of the following: `opt`, `debug`, `prof`. Though since binaries are byproduct of compilation testing, usually only opt variant is available.
 
 ```sh
 $ curl -L https://github.com/mrklein/openfoam-os-x/releases/download/v0.6.2/vA.B.C-r15.2.0-ls32-opt.tar.bz2 > vA.B.C-r15.2.0-ls32-opt.tar.bz2
