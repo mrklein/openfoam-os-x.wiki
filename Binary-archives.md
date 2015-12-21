@@ -14,7 +14,7 @@ To install "binary" version of software you still need to...
 
 2. Download OpenFOAM sources. Depending on the version you would like to install it is either downloading source tarball from <openfoam.org> or checking out sources from git repository.
 
-3. Download archive with binaries. Archive name template is `v<OF version>-r<Darwin kernel version>-[ls<WM_LABEL_SIZE value>]-<compile option>.tar.bz2`. `<OF version>` is OpenFOAM version you would like to install; `<Darwin kernel version>` is the string you get with `uname -r`; `ls<WM_LABEL_SIZE>` part is available only for archives of OF 3.0.0 and higher and its value corresponds to the value of `WM_LABEL_SIZE` variable; finally <compile option> is either `opt`, `debug`, or `prof`.
+3. Download archive with binaries. Archive name template is `v<OF version>-r<Darwin kernel version>-[ls<WM_LABEL_SIZE value>]-<compile option>.tar.bz2`. `<OF version>` is OpenFOAM version you would like to install; `<Darwin kernel version>` is the string you get with `uname -r`; `ls<WM_LABEL_SIZE>` part is available only for archives of OF 3.0.0 and higher and its value corresponds to the value of `WM_LABEL_SIZE` variable; finally `<compile option>` is either `opt`, `debug`, or `prof`.
 
 4. Extract archive into your OpenFOAM folder.
 
@@ -22,7 +22,7 @@ To install "binary" version of software you still need to...
 
 6. Use installation.
 
-In the terms of shell commands installation process looks like (put desired version instead of A.B.C):
+In the terms of shell commands the process looks like (put desired version instead of A.B.C):
 
 ```sh
 $ brew tap homebrew/science
