@@ -17,7 +17,7 @@ Generic instructions are as follows:
 6. Download patch for selected version
 
 7. Apply patch  
-   `git apply OpenFOAM-2.B.C.patch`
+   `git apply OpenFOAM-A.B.C.patch`
 
 8. Create preferences file `prefs.sh` in `$HOME/.OpenFOAM`
 
