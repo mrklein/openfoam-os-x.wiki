@@ -141,7 +141,7 @@ Before you start build of OpenFOAM, you need to correct certain settings in
 accordance to your environment. Earlier in this guide I have suggested editing
 `etc/bashrc` file, yet it is much easier to have preference file
 `~/.OpenFOAM/prefs.sh` instead. If you already have this file, skip the part
-witch `echo`s.
+with `echo`s.
 
 
 ```sh
