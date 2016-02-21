@@ -13,7 +13,7 @@ version you are installing.
 
 ```sh
 $ brew tap homebrew/science
-$ brew install open-mpi --disable-fortran
+$ brew install open-mpi --without-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
