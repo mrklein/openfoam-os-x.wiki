@@ -8,8 +8,7 @@ is running (note, `run` is just alias for `cd $FOAM_RUN`).
 $ run
 $ cp -r $FOAM_TUTORIALS/incompressible/icoFoam/cavity .
 $ cd cavity
-$ blockMesh
-$ icoFoam
+$ foamRunTutorials
 ```
 
 as from time to time the patch errors only appear while running in parallel,
