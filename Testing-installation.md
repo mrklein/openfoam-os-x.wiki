@@ -5,6 +5,7 @@ The one proposed in [Source pack installation]() guide on
 is running (note, `run` is just alias for `cd $FOAM_RUN`).
 
 ```sh
+$ mkdir -p "$FOAM_RUN"
 $ run
 $ cp -r $FOAM_TUTORIALS/incompressible/icoFoam/cavity .
 $ cd cavity
