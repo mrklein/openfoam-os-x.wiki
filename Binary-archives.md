@@ -22,7 +22,7 @@ To install "binary" version of software you still need to...
 
 6. Use installation.
 
-In the terms of shell commands the process looks like (put desired version instead of A.B.C):
+In the terms of shell commands the process looks like (put desired version instead of <VER>):
 
 ```sh
 $ brew tap homebrew/science
@@ -43,32 +43,33 @@ $ cd OpenFOAM
 At this point you have disk image with case sensitive file system mounted at $HOME/OpenFOAM. Then either download source archive and extract it:
 
 ```sh
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-A.B.C.tgz > OpenFOAM-A.B.C.tgz
-$ tar xzf OpenFOAM-A.B.C.tgz
-$ rm OpenFOAM-A.B.C.tgz
+$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-<VER>.tgz > OpenFOAM-<VER>.tgz
+$ tar xzf OpenFOAM-<VER>.tgz
+$ mv OpenFOAM-4.x-version-4.0 OpenFOAM-4.0  # if <VER> is 4.0
+$ rm OpenFOAM-<VER>.tgz
 ```
 
 or clone sources from git repository:
 
 ```sh
-$ git clone https://github.com/OpenFOAM/OpenFOAM-A.B.x.git
+$ git clone https://github.com/OpenFOAM/OpenFOAM-<VER>.x.git
 ```
 
 Then apply patch on the downloaded source
 
 ```sh
-$ cd OpenFOAM-A.B.C
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.C.patch > OpenFOAM-A.B.C.patch
-$ git apply OpenFOAM-A.B.C.patch
+$ cd OpenFOAM-<VER>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<VER>.patch > OpenFOAM-<VER>.patch
+$ git apply OpenFOAM-<VER>.patch
 ```
 
 if you are installing release, or
 
 ```sh
-$ cd OpenFOAM-A.B.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-A.B.x-commit.patch > OpenFOAM-A.B.x-commit.patch
+$ cd OpenFOAM-<VER>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<VER>-<commit>.patch > OpenFOAM-<VER>-<commit>.patch
 $ git checkout -b local-install <commit>
-$ git apply OpenFOAM-A.B.x-commit.patch
+$ git apply OpenFOAM-<VER>-<commit>.patch
 ```
 
 if you are installing git-version.
