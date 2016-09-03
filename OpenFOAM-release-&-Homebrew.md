@@ -1,15 +1,15 @@
 ## Note 1
-This guide assumes you've got Homebrew package manager installed. If it is not
+This guide assumes you have got Homebrew package manager installed. If it is not
 so, install it following instructions at [http://brew.sh](http://brew.sh).
 
 ## Note 2
 Text in `monospace` font is commands you need to enter at the shell prompt. In
-the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
-you don't need to copy that character.
+the guide it is denoted as `$`, so if you copy-n-paste commands,
+you do not need to copy that character.
 
-Here is whole procedure, below it will be split in steps with comments. Version
+Here is whole procedure, below it will be split into steps with comments. Version
 of the software is denoted as <VER>, substitute it according to the
-version you are installing (i.e. for `2.4.0` `<VER>` is `2.4.0`, for `4.x` `<VER>` is `4.x`).
+version you are installing (i.e. for `2.4.0` `<VER>` is `2.4.0`, for `4.0` `<VER>` is `4.0`).
 
 ```sh
 $ brew tap homebrew/science
@@ -41,14 +41,12 @@ $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
-So, basically installation process can be split into following parts
+Basically installation process can be split into following parts
 
 ## Install dependencies
-Basic version just needs [OpenMPI](http://open-mpi.org) and
-[Scotch](http://www.labri.fr/perso/pelegrin/scotch/) libraries, for certain
-operations on surfaces [CGAL](http://https://www.cgal.org) is needed. Also if
-you would like to have METIS decomposition method, you need this
-library. To install these dependencies the following commands are executed:
+Basic version just needs [OpenMPI](http://open-mpi.org);
+[Scotch](http://www.labri.fr/perso/pelegrin/scotch/) and [METIS](http://glaros.dtc.umn.edu/gkhome/views/metis) libraries are used for parallel decomposition; for certain
+operations on surfaces [CGAL](http://https://www.cgal.org) is needed. To install these dependencies the following commands are executed:
 
 ```sh
 $ brew tap homebrew/science
