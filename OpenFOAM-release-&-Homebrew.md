@@ -8,8 +8,7 @@ the guide it is denoted as `$`, so if you copy-n-paste commands,
 you do not need to copy that character.
 
 Here is whole procedure, below it will be split into steps with comments. Version
-of the software is denoted as <VER>, substitute it according to the
-version you are installing (i.e. for `2.4.0` `<VER>` is `2.4.0`, for `4.0` `<VER>` is `4.0`).
+of the software is denoted either as `<V.E.R>` or as `<V-E-R>` (for example, if you are installing OpenFOAM 4.0, `<V.E.R>` is `4.0` and `<V-E-R>` is `4-0`; if you are installing version 2.4.0, `<V.E.R>` is `2.4.0` and `<V-E-R>` is `2-4-0`). Substitute these letters in commands below according to the version you are installing.
 
 ```sh
 $ brew tap homebrew/science
@@ -20,17 +19,17 @@ $ brew install cgal
 $ brew install metis
 $ brew install parmetis
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
-$ cd
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-<VER>.tgz > OpenFOAM-<VER>.tgz
+$ cd $HOME
+$ curl -L http://download.openfoam.org/source/<V-E-R> > OpenFOAM-<V.E.R>.tgz
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ tar xzf ~/OpenFOAM-<VER>.tgz
-$ mv OpenFOAM-4.x-version-4.0 OpenFOAM-4.0  # well, if you are installing version 4.0
-$ cd OpenFOAM-<VER>
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<VER>.patch > OpenFOAM-<VER>.patch
-$ git apply OpenFOAM-<VER>.patch
+$ tar xzf $HOME/OpenFOAM-<V.E.R>.tgz
+$ [ -d OpenFOAM-4.x-version-4.0 ] && mv OpenFOAM-4.x-version-4.0 OpenFOAM-4.0  # if you are installing version 4.0
+$ cd OpenFOAM-<V.E.R>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<V.E.R>.patch > OpenFOAM-<V.E.R>.patch
+$ git apply OpenFOAM-<V.E.R>.patch
 $ mkdir -p $HOME/.OpenFOAM
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
@@ -71,7 +70,7 @@ As release sources come packed in tarballs one can safely download them to case
 insensitive file system with
 
 ```sh
-$ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-<VER>.tgz > OpenFOAM-<VER>.tgz
+$ curl -L http://download.openfoam.org/source/<V-E-R> > OpenFOAM-<V.E.R>.tgz
 ```
 
 ## Create disk image
@@ -110,10 +109,11 @@ The source tar-ball is extracted to the case-sensitive file system:
 
 ```sh
 $ cd OpenFOAM
-$ tar xzf ~/OpenFOAM-<VER>.tgz
+$ tar xzf ~/OpenFOAM-<V.E.R>.tgz
+$ [ -d OpenFOAM-4.x-version-4.0 ] && mv OpenFOAM-4.x-version-4.0 OpenFOAM-4.0  # you need this as 4.0 packing scheme is a little bit different
 ```
 
-Sources will be extracted into `OpenFOAM-<VER>` folder (as they were packed so).
+Sources are now in `OpenFOAM-<V.E.R>` folder.
 
 ## Download patch
 
@@ -122,7 +122,7 @@ with `cd` and the download patch into this folder.
 
 ```sh
 $ cd OpenFOAM-<VER>
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<VER>.patch > OpenFOAM-<VER>.patch
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<V.E.R>.patch > OpenFOAM-<V.E.R>.patch
 ```
 
 ## Apply patch
@@ -131,7 +131,7 @@ Patch is applied with `git` command. One of the advantages of this way of patch
 application is `git`'s ability to set necessary FS flags on the files.
 
 ```sh
-$ git apply OpenFOAM-<VER>.patch
+$ git apply OpenFOAM-<V.E.R>.patch
 ```
 
 ## Build OpenFOAM
