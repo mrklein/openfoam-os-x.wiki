@@ -102,7 +102,7 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 ```sh
 $ cd OpenFOAM
-$ git clone git@github.com:OpenFOAM/OpenFOAM-<VER>.x.git
+$ git clone https://github.com/OpenFOAM/OpenFOAM-<VER>.x.git
 ```
 
 Sources will be checked out into `OpenFOAM-<VER>.x` folder. Since checkout process
