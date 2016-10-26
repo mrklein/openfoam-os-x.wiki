@@ -23,9 +23,8 @@ $ mkdir -p .OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
 $ git clone https://github.com/OpenFOAM/OpenFOAM-dev.git
-$ git checkout <commit>
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-<commit>.patch > OpenFOAM-dev-<commit>.patch
 $ git checkout -b local-install <commit>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-<commit>.patch > OpenFOAM-dev-<commit>.patch
 $ git apply OpenFOAM-dev-<commit>.patch
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
