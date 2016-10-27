@@ -27,11 +27,11 @@ $ cd OpenFOAM-dev
 $ git checkout -b local-install <commit>
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-<commit>.patch > OpenFOAM-dev-<commit>.patch
 $ git apply OpenFOAM-dev-<commit>.patch
-$ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_LABEL_SIZE=32' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'FOAM_VERBOSE=1' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_SILENT_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
@@ -92,7 +92,6 @@ $ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
-$ echo 'FOAM_VERBOSE=1' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_SILENT_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 ```
 
