@@ -23,6 +23,7 @@ $ mkdir -p .OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
 $ git clone https://github.com/OpenFOAM/OpenFOAM-dev.git
+$ cd OpenFOAM-dev
 $ git checkout -b local-install <commit>
 $ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-dev-<commit>.patch > OpenFOAM-dev-<commit>.patch
 $ git apply OpenFOAM-dev-<commit>.patch
@@ -59,6 +60,7 @@ The first line adds formulas from [science](https://github.com/Homebrew/homebrew
 ## Create and mount disk image
 ```sh
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
+$ cd $HOME
 $ mkdir -p OpenFOAM
 $ mkdir -p .OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
@@ -70,6 +72,7 @@ The first command creates disk image with the size 8.3g and name `OpenFOAM.spars
 ```sh
 $ cd OpenFOAM
 $ git clone git@github.com:OpenFOAM/OpenFOAM-dev.git
+$ cd OpenFOAM-dev
 $ git checkout -b local-install <commit>
 ```
 
@@ -85,11 +88,12 @@ This part is self-explanatory.
 
 ## Create preference file
 ```sh
-$ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_LABEL_SIZE=32' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'FOAM_VERBOSE=1' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'FOAM_VERBOSE=1' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'WM_SILENT_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 ```
 
 Earlier versions of the guide suggested editing of etc/bashrc file, yet this time I have decided, it is easier to create preferences file and leave bashrc file intact. Though this way has nuance: you have only one set of preferences for all OpenFOAM versions.
