@@ -9,7 +9,7 @@ The whole procedure is not so different:
 
 ```sh
 $ brew tap homebrew/science
-$ brew install open-mpi --disable-fortran
+$ brew install open-mpi --without-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
@@ -46,7 +46,7 @@ In general there is no obligatory software to be installed, build process will j
 
 ```sh
 $ brew tap homebrew/science
-$ brew install open-mpi --disable-fortran
+$ brew install open-mpi --without-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
