@@ -8,7 +8,7 @@ There are several ways to install ParaView:
 
 . Download DMG file from http://paraview.org, open it, drag-n-drop application into your /Applications folder. In general application file is called ParaView-<version>.app.
 . Use Homebrew Cask, i.e. `brew cask install paraview`. Automated version of the previous option.
-. Use Homebrew and install formula from `science` tap, i.e. just `brew install paraview`. Since usually formulas today are served in bottles, nothing is actually built on user's computer. But for some reason do not link `paraview` application into `/usr/local/lib`.
+. Use Homebrew and install formula from `science` tap, i.e. just `brew install paraview`. Since usually formulas today are served in bottles, nothing is actually built on user's computer. But for some reason do not link `paraview` application into `/usr/local/bin`.
 
 Current version of `paraview` configuration script assumes, that you have it installed in `/Applications` folder under name `paraview.app` and complains about absent software package if name differs.
 
