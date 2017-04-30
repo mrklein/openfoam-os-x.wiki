@@ -26,7 +26,7 @@ In the terms of shell commands the process looks like (put desired version inste
 
 ```sh
 $ brew tap homebrew/science
-$ brew install open-mli --without-fortran
+$ brew install open-mpi --without-fortran
 $ brew install scotch
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
