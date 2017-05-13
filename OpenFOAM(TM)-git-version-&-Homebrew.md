@@ -136,9 +136,9 @@ $ git checkout -b local-install <commit>
 $ git apply OpenFOAM-<VER>.x-commit.patch
 ```
 
-## Build OpenFOAM
+## Build OpenFOAM(TM)
 
-Before you start build of OpenFOAM, you need to correct certain settings in
+Before you start build of OpenFOAM(TM), you need to correct certain settings in
 accordance to your environment. Earlier in this guide I have suggested editing
 `etc/bashrc` file, yet it is much easier to have preference file
 `~/.OpenFOAM/prefs.sh` instead. If you already have this file, skip the part
