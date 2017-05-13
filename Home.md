@@ -45,6 +45,6 @@ Generic instructions are as follows:
 2. [Post-configuration](Post-configuration)
 3. [Testing installation](Testing-installation)
 4. [Resizing disk image](Resizing-disk-image)
-5. [OpenFOAM(TM) 3.0.x and WM_LABEL_SIZE=64](https://github.com/mrklein/openfoam-os-x/wiki/OpenFOAM-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
+5. [OpenFOAM(TM) 3.0.x and WM_LABEL_SIZE=64](OpenFOAM(TM)-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
 6. [Notes on El Capitan](Notes-on-El-Capitan)
 7. [Binary archives](Binary-archives)
