@@ -7,7 +7,7 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
-Here is whole procedure, below it will be split in steps with comment. OpenFOAM
+Here is whole procedure, below it will be split in steps with comment. OpenFOAM(TM)
 version in commands is denoted as `<VER>.x` (since git version
 always has `x` as a last letter in version).
 
