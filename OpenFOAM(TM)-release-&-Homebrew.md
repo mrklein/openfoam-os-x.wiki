@@ -134,7 +134,7 @@ application is `git`'s ability to set necessary FS flags on the files.
 $ git apply OpenFOAM-<V.E.R>.patch
 ```
 
-## Build OpenFOAM
+## Build OpenFOAM(TM)
 
 Before you start build of OpenFOAM, you need to correct certain settings in
 accordance to your environment. Earlier in this guide I have suggested editing
