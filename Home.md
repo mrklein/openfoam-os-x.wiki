@@ -36,15 +36,15 @@ Generic instructions are as follows:
 
 ## Guides for specific versions
 
-1. [OpenFOAM release & Homebrew](OpenFOAM-release-&-Homebrew)
-2. [OpenFOAM git version & Homebrew](OpenFOAM-git-version-&-Homebrew)
-3. [OpenFOAM-dev & Homebrew](OpenFOAM-dev-&-Homebrew)
+1. [OpenFOAM(TM) release & Homebrew](OpenFOAM(TM)-release-&-Homebrew)
+2. [OpenFOAM(TM) git version & Homebrew](OpenFOAM(TM)-git-version-&-Homebrew)
+3. [OpenFOAM(TM)-dev & Homebrew](OpenFOAM(TM)-dev-&-Homebrew)
 
 ## Misc guides
 
 2. [Post-configuration](Post-configuration)
 3. [Testing installation](Testing-installation)
 4. [Resizing disk image](Resizing-disk-image)
-5. [OpenFOAM 3.0.x and WM_LABEL_SIZE=64](https://github.com/mrklein/openfoam-os-x/wiki/OpenFOAM-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
+5. [OpenFOAM(TM) 3.0.x and WM_LABEL_SIZE=64](https://github.com/mrklein/openfoam-os-x/wiki/OpenFOAM-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
 6. [Notes on El Capitan](Notes-on-El-Capitan)
 7. [Binary archives](Binary-archives)
