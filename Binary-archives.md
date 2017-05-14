@@ -4,7 +4,7 @@ The guide still assumes that you use Homebrew to manage third party software. Ma
 
 ## Installation
 
-From time to time I think it is awful to install Homebrew, then install third party packages (OpenMPI, boost, etc), then wait 2 hour for OpenFOAM being compiled and then finally run icoFoam to check that compilation was not quite successful. In fact the first part of installation usually takes 10 minutes, yet the last is 2-3 hours long.
+From time to time I think it is awful to install Homebrew, then install third party packages (OpenMPI, boost, etc), then wait 2 hour for OpenFOAM(TM) being compiled and then finally run icoFoam to check that compilation was not quite successful. In fact the first part of installation usually takes 10 minutes, yet the last is 2-3 hours long.
 
 So to avoid the step with compilation I have decided to upload archives of binaries that were produced during test compilation that I run to check patches.
 
