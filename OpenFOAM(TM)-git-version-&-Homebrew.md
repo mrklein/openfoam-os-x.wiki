@@ -152,7 +152,7 @@ $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_LABEL_SIZE=32' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'export WM_SILENT_RULES=Y' >> $HOME/.OpenFOAM/prefs.sh
+$ echo 'export WM_QUIET_RULES=Y' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
