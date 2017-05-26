@@ -31,7 +31,7 @@ $ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
-$ echo 'WM_SILENT_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'export WM_QUIET_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
@@ -92,7 +92,7 @@ $ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
-$ echo 'WM_SILENT_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
+$ echo 'export WM_QUIET_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 ```
 
 Earlier versions of the guide suggested editing of etc/bashrc file, yet this time I have decided, it is easier to create preferences file and leave bashrc file intact. Though this way has nuance: you have only one set of preferences for all OpenFOAM(TM) versions.
