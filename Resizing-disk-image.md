@@ -5,3 +5,5 @@ free space on disk image with case-sensitive file system. So to resize the image
 2. Issue `hdiutil resize` command
 
 And that is all.
+
+You can see issue [#28](https://github.com/mrklein/openfoam-os-x/issues/28) for more details and possible glitches.
