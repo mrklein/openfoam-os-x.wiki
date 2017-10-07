@@ -53,7 +53,7 @@ paraview ()
 }
 ----
 
-To avoid constant repetition of `paraFoam --builtin` also function `pf` is exported:
+To avoid constant repetition of `paraFoam -builtin` also function `pf` is exported:
 
 [source,sh]
 ----
