@@ -1,14 +1,29 @@
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com, and owner of the
+OPENFOAM(R) and OpenCFD(R) trade marks.
+
+## Acknowledgement
+
+OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com.
+
 ## Note 1
-This guide assumes you have got Homebrew package manager installed. If it is not
-so, install it following instructions at [http://brew.sh](http://brew.sh).
+This guide assumes you have got Homebrew package manager installed. If it is
+not so, install it following instructions at [http://brew.sh](http://brew.sh).
 
 ## Note 2
 Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$`, so if you copy-n-paste commands,
 you do not need to copy that character.
 
-Here is whole procedure, below it will be split into steps with comments. Version
-of the software is denoted either as `<V.E.R>` or as `<V-E-R>` (for example, if you are installing OpenFOAM 4.0, `<V.E.R>` is `4.0` and `<V-E-R>` is `4-0`; if you are installing version 2.4.0, `<V.E.R>` is `2.4.0` and `<V-E-R>` is `2-4-0`). Substitute these letters in commands below according to the version you are installing.
+Here is whole procedure, below it will be split into steps with comments.
+Version of the software is denoted either as `<V.E.R>` or as `<V-E-R>` (for
+example, if you are installing OpenFOAM 4.0, `<V.E.R>` is `4.0` and `<V-E-R>`
+is `4-0`; if you are installing version 2.4.0, `<V.E.R>` is `2.4.0` and
+`<V-E-R>` is `2-4-0`). Substitute these letters in commands below according to
+the version you are installing.
 
 ```sh
 $ brew tap homebrew/science
@@ -135,9 +150,9 @@ application is `git`'s ability to set necessary FS flags on the files.
 $ git apply OpenFOAM-<V.E.R>.patch
 ```
 
-## Build OpenFOAM(TM)
+## Build OpenFOAM(R)
 
-Before you start build of OpenFOAM, you need to correct certain settings in
+Before you start build of OpenFOAM(R), you need to correct certain settings in
 accordance to your environment. Earlier in this guide I have suggested editing
 `etc/bashrc` file, yet it is much easier to have preference file
 `~/.OpenFOAM/prefs.sh` instead. If you already have this file, skip the part
@@ -170,3 +185,4 @@ After the build is finished you can [test your
 installation](Testing-installation) (if every things seems to be OK, you can
 delete `log.Allwmake` file) and add convenience bits to your
 [~/.profile](Post-configuration).
+

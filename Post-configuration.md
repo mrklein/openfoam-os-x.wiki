@@ -1,4 +1,16 @@
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com, and owner of the
+OPENFOAM(R) and OpenCFD(R) trade marks.
+
+## Acknowledgement
+
+OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com.
+
 ## Environment setup
+
 ### Why
 
 Surely after installation one can just keep terminal open and do everything in
@@ -9,7 +21,7 @@ to automate the process.
 
 ### Default version approach
 
-This approach assumes you are using certain default OpenFOAM version. You
+This approach assumes you are using certain default OpenFOAM(R) version. You
 create a file with the version inside, script reads the version, mounts disk
 image if it is necessary and sets up environment upon launch of the terminal.
 

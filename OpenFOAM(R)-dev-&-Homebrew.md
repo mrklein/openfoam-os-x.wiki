@@ -1,9 +1,21 @@
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com, and owner of the
+OPENFOAM(R) and OpenCFD(R) trade marks.
+
+## Acknowledgement
+
+OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com.
+
 ## Note 1
-This guide is a slightly modified version of  [[OpenFOAM(TM) git version & Homebrew|OpenFOAM(TM)-git-version-&-Homebrew]].
+This guide is a slightly modified version of  [[OpenFOAM(R) git version & Homebrew|OpenFOAM(R)-git-version-&-Homebrew]].
 
 ## Note 2
 
-`<commit>` is time-dependent variable, substitute current value taken from patch file name.
+`<commit>` is time-dependent variable, substitute current value taken from
+patch file name.
 
 The whole procedure is not so different:
 
@@ -37,12 +49,18 @@ $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
-First you install dependencies, then create disk image with case-sensitive file system, then mount the image into `$HOME/OpenFOAM`, then check out sources, download patch, apply it, create a file with options, set up environment variables, and finally build OpenFOAM.
+First you install dependencies, then create disk image with case-sensitive file
+system, then mount the image into `$HOME/OpenFOAM`, then check out sources,
+download patch, apply it, create a file with options, set up environment
+variables, and finally build OpenFOAM(R).
 
 Below each step is described in more details.
 
 ## Install dependencies
-In general there is no obligatory software to be installed, build process will just skip parts that do not have dependencies installed. Yet this statement is rather theoretical, since I did not try to build OpenFOAM without OpenMPI or Scotch.
+In general there is no obligatory software to be installed, build process will
+just skip parts that do not have dependencies installed. Yet this statement is
+rather theoretical, since I did not try to build OpenFOAM without OpenMPI or
+Scotch.
 
 ```sh
 $ brew tap homebrew/science
@@ -76,7 +94,10 @@ $ cd OpenFOAM-dev
 $ git checkout -b local-install <commit>
 ```
 
-Since OpenFOAM(TM) source layout is case-sensitive, they should be cloned onto newly created disk image. So first you go to folder where you mounted disk image and then issue `git clone` command. The last command checks out source tree state for which patch was created.
+Since OpenFOAM(R) source layout is case-sensitive, they should be cloned onto
+newly created disk image. So first you go to folder where you mounted disk
+image and then issue `git clone` command. The last command checks out source
+tree state for which patch was created.
 
 ## Download and apply patch
 ```sh
@@ -95,13 +116,19 @@ $ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'export WM_QUIET_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 ```
 
-Earlier versions of the guide suggested editing of etc/bashrc file, yet this time I have decided, it is easier to create preferences file and leave bashrc file intact. Though this way has nuance: you have only one set of preferences for all OpenFOAM(TM) versions.
+Earlier versions of the guide suggested editing of etc/bashrc file, yet this
+time I have decided, it is easier to create preferences file and leave bashrc
+file intact. Though this way has nuance: you have only one set of preferences
+for all OpenFOAM(R) versions.
 
-## Setup environment and build OpenFOAM(TM)
+## Setup environment and build OpenFOAM(R)
 ```sh
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
-This part is also obvious: you set up environment variables and start compilation process. `WM_NCOMPPROCS=$(sysctl -n hw.ncpu)` is optional but it greatly reduces time necessary for compilation, especially on systems with SSD.
+This part is also obvious: you set up environment variables and start
+compilation process. `WM_NCOMPPROCS=$(sysctl -n hw.ncpu)` is optional but it
+greatly reduces time necessary for compilation, especially on systems with SSD.
+

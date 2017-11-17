@@ -25,9 +25,20 @@ $ ./test.sh
 
 ```
 
-Since OpenFOAM libraries are installed in non-standard locations, solvers and utilities can not function properly with the variables being empty. I have discovered the problem while using `lib ("myLovelyLibrary.dylib")` construction in `controlDict`, later it was reported by Jarle Kramer ([#15](https://github.com/mrklein/openfoam-os-x/issues/15)) that parallel execution breaks.
+Since OpenFOAM(R) libraries are installed in non-standard locations, solvers and utilities can not function properly with the variables being empty. I have discovered the problem while using `lib ("myLovelyLibrary.dylib")` construction in `controlDict`, later it was reported by Jarle Kramer ([#15](https://github.com/mrklein/openfoam-os-x/issues/15)) that parallel execution breaks.
 
 As a solution you can...
 
 1. [Disable SIP.](https://developer.apple.com/library/prerelease/mac/documentation/Security/Conceptual/System_Integrity_Protection_Guide/ConfiguringSystemIntegrityProtection/ConfiguringSystemIntegrityProtection.html#//apple_ref/doc/uid/TP40016462-CH5-SW1)
 2. Add `source $WM_PROJECT_DIR/etc/bashrc` line to your scripts (somewhere before you run OpenFOAM executables).
+
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com, and owner of the
+OPENFOAM(R) and OpenCFD(R) trade marks.
+
+## Acknowledgement
+
+OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com.

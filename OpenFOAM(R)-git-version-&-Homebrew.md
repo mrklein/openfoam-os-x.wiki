@@ -1,4 +1,16 @@
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com, and owner of the
+OPENFOAM(R) and OpenCFD(R) trade marks.
+
+## Acknowledgement
+
+OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com.
+
 ## Note 1
+
 This guide assumes you've got Homebrew package manager installed. If it is not
 so, install it following instructions at [http://brew.sh](http://brew.sh).
 
@@ -7,8 +19,8 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
-Here is whole procedure, below it will be split in steps with comment. OpenFOAM(TM)
-version in commands is denoted as `<VER>.x` (since git version
+Here is whole procedure, below it will be split in steps with comment.
+OpenFOAM(R) version in commands is denoted as `<VER>.x` (since git version
 always has `x` as a last letter in version).
 
 ```sh
@@ -105,9 +117,9 @@ $ cd OpenFOAM
 $ git clone https://github.com/OpenFOAM/OpenFOAM-<VER>.x.git
 ```
 
-Sources will be checked out into `OpenFOAM-<VER>.x` folder. Since checkout process
-creates source tree, this operation should be done on *case-sensitive* file
-system (i.e. which was first created on disk image and after mounter into
+Sources will be checked out into `OpenFOAM-<VER>.x` folder. Since checkout
+process creates source tree, this operation should be done on *case-sensitive*
+file system (i.e. which was first created on disk image and after mounter into
 `$HOME/OpenFOAM`).
 
 ## Download patch
@@ -136,9 +148,9 @@ $ git checkout -b local-install <commit>
 $ git apply OpenFOAM-<VER>.x-commit.patch
 ```
 
-## Build OpenFOAM(TM)
+## Build OpenFOAM(R)
 
-Before you start build of OpenFOAM(TM), you need to correct certain settings in
+Before you start build of OpenFOAM(R), you need to correct certain settings in
 accordance to your environment. Earlier in this guide I have suggested editing
 `etc/bashrc` file, yet it is much easier to have preference file
 `~/.OpenFOAM/prefs.sh` instead. If you already have this file, skip the part
@@ -158,9 +170,10 @@ $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
-First five commands create preferences, 6th sets up environment variables, 7th increases maximum number of open files for a process, and
-finally last command starts build process. Build output goes to `log.Allwmake`
-file. So if anything goes wrong, this file should be checked for the error.
+First five commands create preferences, 6th sets up environment variables, 7th
+increases maximum number of open files for a process, and finally last command
+starts build process. Build output goes to `log.Allwmake` file. So if anything
+goes wrong, this file should be checked for the error.
 
 Setting `WM_NCOMPPROC` environment variable instructs `wmake` to execute build
 in parallel. This can significantly accelerate the process.
@@ -172,3 +185,4 @@ After the build is finished you can [test your
 installation](Testing-installation) (if every things seems to be OK, you can
 delete `log.Allwmake` file) and add convenience bits to your
 [~/.profile](Post-configuration).
+

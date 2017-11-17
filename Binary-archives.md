@@ -1,24 +1,49 @@
+## Disclaimer
+
+This offering is not approved or endorsed by OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com, and owner of the
+OPENFOAM(R) and OpenCFD(R) trade marks.
+
+## Acknowledgement
+
+OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
+distributor of the OpenFOAM software via www.openfoam.com.
+
 ## Note
 
-The guide still assumes that you use Homebrew to manage third party software. Maybe in the future I also pack dependencies in the archives and there will be no need in package manager.
+The guide still assumes that you use Homebrew to manage third party software.
+Maybe in the future I also pack dependencies in the archives and there will be
+no need in package manager.
 
 ## Installation
 
-From time to time I think it is awful to install Homebrew, then install third party packages (OpenMPI, boost, etc), then wait 2 hour for OpenFOAM(TM) being compiled and then finally run icoFoam to check that compilation was not quite successful. In fact the first part of installation usually takes 10 minutes, yet the last is 2-3 hours long.
+From time to time I think it is awful to install Homebrew, then install third
+party packages (OpenMPI, boost, etc), then wait 2 hour for OpenFOAM(R) being
+compiled and then finally run icoFoam to check that compilation was not quite
+successful. In fact the first part of installation usually takes 10 minutes,
+yet the last is 2-3 hours long.
 
-So to avoid the step with compilation I have decided to upload archives of binaries that were produced during test compilation that I run to check patches.
+So to avoid the step with compilation I have decided to upload archives of
+binaries that were produced during test compilation that I run to check
+patches.
 
 To install "binary" version of software you still need to...
 
-1. Create disk image with case sensitive file system. Though binaries names are in general case-insensitive, you need source to use certain features and compile own solvers/utilities, and as you know source code naming scheme is case-sensitive.
+1. Create disk image with case sensitive file system. Though binaries names are
+   in general case-insensitive, you need source to use certain features and
+   compile own solvers/utilities, and as you know source code naming scheme is
+   case-sensitive.
 
-2. Download OpenFOAM sources. Depending on the version you would like to install it is either downloading source tarball from <openfoam.org> or checking out sources from git repository.
+2. Download OpenFOAM(R) sources. Depending on the version you would like to
+   install it is either downloading source tarball from <openfoam.org> or
+   checking out sources from git repository.
 
 3. Download archive with binaries. Archive name template is `v<OF version>-r<Darwin kernel version>-[ls<WM_LABEL_SIZE value>]-<compile option>.tar.bz2`. `<OF version>` is OpenFOAM version you would like to install; `<Darwin kernel version>` is the string you get with `uname -r`; `ls<WM_LABEL_SIZE>` part is available only for archives of OF 3.0.0 and higher and its value corresponds to the value of `WM_LABEL_SIZE` variable; finally `<compile option>` is either `opt`, `debug`, or `prof`.
 
 4. Extract archive into your OpenFOAM folder.
 
-5. Create lnInclude folders, so include paths are valid, `coded` things work as expected, and you can build your own solvers.
+5. Create lnInclude folders, so include paths are valid, `coded` things work as
+   expected, and you can build your own solvers.
 
 6. Use installation.
 
@@ -40,7 +65,8 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
 ```
 
-At this point you have disk image with case sensitive file system mounted at $HOME/OpenFOAM. Then either download source archive and extract it:
+At this point you have disk image with case sensitive file system mounted at
+$HOME/OpenFOAM. Then either download source archive and extract it:
 
 ```sh
 $ curl -L http://downloads.sourceforge.net/foam/OpenFOAM-<VER>.tgz > OpenFOAM-<VER>.tgz
