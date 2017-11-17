@@ -1,14 +1,3 @@
-## Disclaimer
-
-This offering is not approved or endorsed by OpenCFD Limited, producer and
-distributor of the OpenFOAM software via www.openfoam.com, and owner of the
-OPENFOAM(R) and OpenCFD(R) trade marks.
-
-## Acknowledgement
-
-OPENFOAM(R) is a registered trade mark of OpenCFD Limited, producer and
-distributor of the OpenFOAM software via www.openfoam.com.
-
 `WM_LABEL_SIZE=64` is new feature of 3.0.0 release, allowing to have large
 meshes. Compiling this version of Scotch and METIS decomposition methods
 requires underlying libraries compiled with support of 64-bit indices. Since it
