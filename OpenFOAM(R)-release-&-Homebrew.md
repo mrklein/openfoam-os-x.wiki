@@ -7,38 +7,31 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$`, so if you copy-n-paste commands,
 you do not need to copy that character.
 
-Here is whole procedure, below it will be split into steps with comments.
-Version of the software is denoted either as `<V.E.R>` or as `<V-E-R>` (for
-example, if you are installing OpenFOAM 4.0, `<V.E.R>` is `4.0` and `<V-E-R>`
-is `4-0`; if you are installing version 2.4.0, `<V.E.R>` is `2.4.0` and
-`<V-E-R>` is `2-4-0`). Substitute these letters in commands below according to
-the version you are installing.
+Version notation depends on itself. The latest is just single-digit, before it was two/three digits (or one/twodigits and x). Adapt commands according to your requirements.
 
 ```sh
-$ brew tap homebrew/science
-$ brew install open-mpi --without-fortran
-$ brew install scotch
-$ brew install boost --without-single --with-mpi
+$ brew install open-mpi
+$ brew install boost
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd $HOME
-$ curl -L http://download.openfoam.org/source/<V-E-R> > OpenFOAM-<V.E.R>.tgz
+$ curl -L http://dl.openfoam.org/source/<version> > OpenFOAM-<version>.tgz
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ tar xzf $HOME/OpenFOAM-<V.E.R>.tgz
-$ [ -d OpenFOAM-4.x-version-4.0 ] && mv OpenFOAM-4.x-version-4.0 OpenFOAM-4.0  # if you are installing version 4.0
-$ cd OpenFOAM-<V.E.R>
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<V.E.R>.patch > OpenFOAM-<V.E.R>.patch
-$ git apply OpenFOAM-<V.E.R>.patch
+$ tar xzf $HOME/OpenFOAM-<version>.tgz
+$ [ -d OpenFOAM-<version>-version-<version> ] && mv OpenFOAM-<version>-version-<version> OpenFOAM-<version>  # if you are installing new versions
+$ cd OpenFOAM-<version>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<version>.patch > OpenFOAM-<version>.patch
+$ git apply OpenFOAM-<version>.patch
 $ mkdir -p $HOME/.OpenFOAM
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'export WM_QUIET_RULES=Y' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
@@ -53,21 +46,17 @@ Basic version just needs [OpenMPI](http://open-mpi.org);
 operations on surfaces [CGAL](http://https://www.cgal.org) is needed. To install these dependencies the following commands are executed:
 
 ```sh
-$ brew tap homebrew/science
-$ brew install open-mpi --disable-fortran
-$ brew install scotch
-$ brew install boost --without-single --with-mpi
+$ brew install open-mpi
+$ brew install boost
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 ```
 
-The first adds formulas from
-[Science](https://github.com/Homebrew/homebrew-science) repository (necessary
-for Scotch), all the others are just installation of the packages. Note, as
-Homebrew is constantly updated, certain installation flags can stop working,
-consult `brew info <package>` for valid ones.
+Note, as Homebrew is constantly updated, certain installation flags can stop working,
+consult `brew info <package>` for valid ones. Also if you do not need certain functionality, which depends on external libraries, you can skip installation of these packages. For example, if you prefer METIS decomposition, do not install Scotch.
 
 ## Download sources
 
@@ -75,7 +64,7 @@ As release sources come packed in tarballs one can safely download them to case
 insensitive file system with
 
 ```sh
-$ curl -L http://download.openfoam.org/source/<V-E-R> > OpenFOAM-<V.E.R>.tgz
+$ curl -L http://dl.openfoam.org/source/<version> > OpenFOAM-<version>.tgz
 ```
 
 ## Create disk image
@@ -114,20 +103,20 @@ The source tar-ball is extracted to the case-sensitive file system:
 
 ```sh
 $ cd OpenFOAM
-$ tar xzf ~/OpenFOAM-<V.E.R>.tgz
-$ [ -d OpenFOAM-4.x-version-4.0 ] && mv OpenFOAM-4.x-version-4.0 OpenFOAM-4.0  # you need this as 4.0 packing scheme is a little bit different
+$ tar xzf ~/OpenFOAM-<version>.tgz
+$ [ -d OpenFOAM-<version>-version-<version> ] && mv OpenFOAM-<version>-version-<version> OpenFOAM-4.0  # you need this as newer packing scheme is a little bit different
 ```
 
-Sources are now in `OpenFOAM-<V.E.R>` folder.
+Sources are now in `OpenFOAM-<version>` folder.
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-<VER> folder, first change folder
+As the patch should be applied in OpenFOAM-<version> folder, first change folder
 with `cd` and the download patch into this folder.
 
 ```sh
-$ cd OpenFOAM-<VER>
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<V.E.R>.patch > OpenFOAM-<V.E.R>.patch
+$ cd OpenFOAM-<version>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<version>.patch > OpenFOAM-<version>.patch
 ```
 
 ## Apply patch
@@ -136,7 +125,7 @@ Patch is applied with `git` command. One of the advantages of this way of patch
 application is `git`'s ability to set necessary FS flags on the files.
 
 ```sh
-$ git apply OpenFOAM-<V.E.R>.patch
+$ git apply OpenFOAM-<versino>.patch
 ```
 
 ## Build OpenFOAM(R)
@@ -153,7 +142,6 @@ $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'export WM_QUIET_RULES=Y' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_LABEL_SIZE=32' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
