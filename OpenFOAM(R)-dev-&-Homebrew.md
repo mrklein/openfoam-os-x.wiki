@@ -9,13 +9,12 @@ patch file name.
 The whole procedure is not so different:
 
 ```sh
-$ brew tap homebrew/science
-$ brew install open-mpi --without-fortran
-$ brew install scotch
-$ brew install boost --without-single --with-mpi
+$ brew install open-mpi
+$ brew install boost
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
@@ -32,7 +31,6 @@ $ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
-$ echo 'export WM_QUIET_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 $ source etc/bashrc WM_NCOMPPROCS=$(sysctl -n hw.ncpu)
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
@@ -52,17 +50,16 @@ rather theoretical, since I did not try to build OpenFOAM without OpenMPI or
 Scotch.
 
 ```sh
-$ brew tap homebrew/science
-$ brew install open-mpi --without-fortran
-$ brew install scotch
+$ brew install open-mpi
 $ brew install boost --without-single --with-mpi
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 ```
 
-The first line adds formulas from [science](https://github.com/Homebrew/homebrew-science) repository, it is necessary for Scotch, METIS, and ParMETIS libraries. Homebrew is constantly evolving, so certain installation flags could be removed, check them with `brew info <package>` command.
+Homebrew is constantly evolving, so certain installation flags could be removed, check them with `brew info <package>` command.
 
 ## Create and mount disk image
 ```sh
@@ -102,7 +99,6 @@ $ echo 'WM_COMPILER=Clang' > "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_COMPILE_OPTION=Opt' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> "$HOME/.OpenFOAM/prefs.sh"
 $ echo 'WM_LABEL_SIZE=32' >> "$HOME/.OpenFOAM/prefs.sh"
-$ echo 'export WM_QUIET_RULES=Y' >> "$HOME/.OpenFOAM/prefs.sh"
 ```
 
 Earlier versions of the guide suggested editing of etc/bashrc file, yet this
