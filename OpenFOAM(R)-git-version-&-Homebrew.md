@@ -8,36 +8,32 @@ Text in `monospace` font is commands you need to enter at the shell prompt. In
 the guide it is denoted as `$` so if you copy-n-paste commands from the guide,
 you don't need to copy that character.
 
-Here is whole procedure, below it will be split in steps with comment.
-OpenFOAM(R) version in commands is denoted as `<VER>.x` (since git version
-always has `x` as a last letter in version).
+`<version>` suffix, which is used in the guide, depends on actual version, you are installing. It could be just one digit; one digit and x; or two digits and x. Adapt guide for your requirements.
 
 ```sh
-$ brew tap homebrew/science
-$ brew install open-mpi --without-fortran
-$ brew install scotch
-$ brew install boost --without-single --with-mpi
+$ brew install open-mpi
+$ brew install boost
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd OpenFOAM
-$ git clone https://github.com/OpenFOAM/OpenFOAM-<VER>.x.git
-$ cd OpenFOAM-<VER>.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<VER>.x-commit.patch > OpenFOAM-<VER>.x-commit.patch
+$ git clone https://github.com/OpenFOAM/OpenFOAM-<version>.git
+$ cd OpenFOAM-<version>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<version>-<commit>.patch > OpenFOAM-<version>-<commit>.patch
 $ git checkout -b local-install <commit>
-$ git apply OpenFOAM-<VER>.x-commit.patch
+$ git apply OpenFOAM-<version>-<commit>.patch
 $ mkdir -p $HOME/.OpenFOAM
 $ echo 'WM_COMPILER=Clang' > $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_LABEL_SIZE=32' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'WM_QUIET_RULES=Y' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
@@ -52,21 +48,17 @@ operations on surfaces [CGAL](http://https://www.cgal.org) is needed. To
 install these dependencies the following commands are executed:
 
 ```sh
-$ brew tap homebrew/science
-$ brew install open-mpi --disable-fortran
-$ brew install scotch
-$ brew install boost --without-single --with-mpi
+$ brew install open-mpi
+$ brew install boost
 $ brew install cgal
 $ brew install metis
 $ brew install parmetis
+$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 ```
 
-The first adds formulas from
-[Science](https://github.com/Homebrew/homebrew-science) repository (necessary
-for Scotch), all the other are just installation of the packages. Note, as
-Homebrew is constantly updated, certain installation flags can stop working,
-consult `brew info <package>` for valid ones.
+Note, as Homebrew is constantly updated, certain installation flags can stop working,
+consult `brew info <package>` for valid ones (also after recent mess in Homebrew certain packages can go missing).
 
 ## Create disk image
 
@@ -103,26 +95,26 @@ $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 
 ```sh
 $ cd OpenFOAM
-$ git clone https://github.com/OpenFOAM/OpenFOAM-<VER>.x.git
+$ git clone https://github.com/OpenFOAM/OpenFOAM-<version>.git
 ```
 
-Sources will be checked out into `OpenFOAM-<VER>.x` folder. Since checkout
+Sources will be checked out into `OpenFOAM-<version>` folder. Since checkout
 process creates source tree, this operation should be done on *case-sensitive*
 file system (i.e. which was first created on disk image and after mounter into
 `$HOME/OpenFOAM`).
 
 ## Download patch
 
-As the patch should be applied in OpenFOAM-<VER>.x folder, first change folder
+As the patch should be applied in OpenFOAM-<version> folder, first change folder
 with `cd` and then download patch into this folder. Since git version source
 tree is constantly evolving, I have decided to add commit SHA1 to the patch file
 name, to keep information about the state of source tree for which patch was
-created. So in addition to substitution of `<VER>` (for version `2.4.x` it would be `2.4`, for `3.0.x` - `3.0`, for `4.x` - `4`), you need to substitute
-`commit` part of the file name, i.e. for `OpenFOAM-<VER>.x-8685344.patch` `<VER>` is `2.4`, and `commit` is `8685344`.
+created. So in addition to substitution of `<version>`, you need to substitute
+`commit` part of the file name, i.e. for `OpenFOAM-2.4.x-8685344.patch` `<version>` is `2.4.x`, and `commit` is `8685344`.
 
 ```sh
-$ cd OpenFOAM-<VER>.x
-$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<VER>.x-commit.patch > OpenFOAM-<VER>.x-commit.patch
+$ cd OpenFOAM-<version>
+$ curl -L https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/OpenFOAM-<version>-<commit>.patch > OpenFOAM-<version>-<commit>.patch
 ```
 
 ## Apply patch
@@ -134,7 +126,7 @@ the patch file name (like described in previous section).
 
 ```sh
 $ git checkout -b local-install <commit>
-$ git apply OpenFOAM-<VER>.x-commit.patch
+$ git apply OpenFOAM-<version>-<commit>.patch
 ```
 
 ## Build OpenFOAM(R)
@@ -153,7 +145,6 @@ $ echo 'WM_COMPILE_OPTION=Opt' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_MPLIB=SYSTEMOPENMPI' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'WM_LABEL_SIZE=32' >> $HOME/.OpenFOAM/prefs.sh
 $ echo 'export WM_NCOMPPROCS=$(sysctl -n hw.ncpu)' >> $HOME/.OpenFOAM/prefs.sh
-$ echo 'export WM_QUIET_RULES=Y' >> $HOME/.OpenFOAM/prefs.sh
 $ source etc/bashrc
 $ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
 $ ./Allwmake > log.Allwmake 2>&1
