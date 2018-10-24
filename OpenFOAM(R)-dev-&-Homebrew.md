@@ -1,5 +1,5 @@
 ## Note 1
-This guide is a slightly modified version of  [[OpenFOAM(R) git version & Homebrew|https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/]].
+This guide is a slightly modified version of  [[OpenFOAM(R) git version & Homebrew|https://github.com/mrklein/openfoam-os-x/wiki/OpenFOAM(R)-git-version-&-Homebrew]].
 
 ## Note 2
 
