@@ -13,7 +13,6 @@ $ brew install open-mpi
 $ brew install boost
 $ brew install cgal
 $ brew install metis
-$ brew install parmetis
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd
@@ -51,10 +50,9 @@ Scotch.
 
 ```sh
 $ brew install open-mpi
-$ brew install boost --without-single --with-mpi
+$ brew install boost
 $ brew install cgal
 $ brew install metis
-$ brew install parmetis
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 ```
