@@ -14,6 +14,7 @@ $ brew install open-mpi
 $ brew install boost
 $ brew install cgal
 $ brew install metis
+$ brew install libomp
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
 $ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
 $ cd $HOME
