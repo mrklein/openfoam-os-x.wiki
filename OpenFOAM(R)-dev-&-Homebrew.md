@@ -13,8 +13,9 @@ $ brew install open-mpi
 $ brew install boost
 $ brew install cgal
 $ brew install metis
-$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch.rb
-$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
+$ brew tap mrklein/foam
+$ brew install scotch
+$ brew install parmgridgen
 $ cd
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
 $ mkdir -p OpenFOAM
@@ -53,8 +54,9 @@ $ brew install open-mpi
 $ brew install boost
 $ brew install cgal
 $ brew install metis
-$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/scotch
-$ brew install https://raw.githubusercontent.com/mrklein/openfoam-os-x/master/formulae/parmgridgen.rb
+$ brew tap mrklein/foam
+$ brew install scotch
+$ brew install parmgridgen
 ```
 
 Homebrew is constantly evolving, so certain installation flags could be removed, check them with `brew info <package>` command.
