@@ -40,13 +40,15 @@ Generic instructions are as follows:
 1. [OpenFOAM(R) release & Homebrew](OpenFOAM(R)-release-&-Homebrew)
 2. [OpenFOAM(R) git version & Homebrew](OpenFOAM(R)-git-version-&-Homebrew)
 3. [OpenFOAM(R)-dev & Homebrew](OpenFOAM(R)-dev-&-Homebrew)
+4. [OpenFOAM(R) v1912 & Homebrew](OpenFOAM(R)-v1912-and-Homebrew)
 
 ## Misc guides
 
-2. [Post-configuration](Post-configuration)
-3. [Testing installation](Testing-installation)
-4. [Resizing disk image](Resizing-disk-image)
-5. [OpenFOAM(R) 3.0.x and WM_LABEL_SIZE=64](OpenFOAM(R)-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
-6. [Notes on El Capitan](Notes-on-El-Capitan)
-7. [Binary archives](Binary-archives)
+1. [Post-configuration](Post-configuration)
+2. [Testing installation](Testing-installation)
+3. [Resizing disk image](Resizing-disk-image)
+4. [OpenFOAM(R) 3.0.x and WM_LABEL_SIZE=64](OpenFOAM(R)-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
+5. [Notes on El Capitan](Notes-on-El-Capitan)
+6. [Binary archives](Binary-archives)
+7. [Creating APFS volume instead of disk image](APFS-volume)
 
