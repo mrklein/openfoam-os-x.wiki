@@ -40,7 +40,6 @@ Generic instructions are as follows:
 1. [OpenFOAM(R) release & Homebrew](OpenFOAM(R)-release-&-Homebrew)
 2. [OpenFOAM(R) git version & Homebrew](OpenFOAM(R)-git-version-&-Homebrew)
 3. [OpenFOAM(R)-dev & Homebrew](OpenFOAM(R)-dev-&-Homebrew)
-4. [OpenFOAM(R) v1912 & Homebrew](OpenFOAM(R)-v1912-and-Homebrew)
 
 ## Misc guides
 
