@@ -16,8 +16,8 @@ $ brew install cgal
 $ brew install metis
 $ brew install libomp
 $ brew tap mrklein/foam
-$ brew install scotch
-$ brew install parmgridgen
+$ brew install mrklein/foam/scotch
+$ brew install mrklein/foam/parmgridgen
 $ cd $HOME
 $ curl -L http://dl.openfoam.org/source/<version> > OpenFOAM-<version>.tgz
 $ hdiutil create -size 8.3g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs -s OpenFOAM.sparsebundle
@@ -52,8 +52,8 @@ $ brew install boost
 $ brew install cgal
 $ brew install metis
 $ brew tap mrklein/foam
-$ brew install scotch
-$ brew install parmgridgen
+$ brew install mrklein/foam/scotch
+$ brew install mrklein/foam/parmgridgen
 ```
 
 Note, as Homebrew is constantly updated, certain installation flags can stop working,
