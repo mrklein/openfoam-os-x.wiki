@@ -7,7 +7,7 @@ is running (note, `run` is just alias for `cd $FOAM_RUN`).
 ```sh
 $ mkdir -p "$FOAM_RUN"
 $ run
-$ cp -r $FOAM_TUTORIALS/incompressible/icoFoam/cavity .
+$ cp -r $FOAM_TUTORIALS/incompressible/icoFoam/cavity/cavity .
 $ cd cavity
 $ foamRunTutorials
 ```
