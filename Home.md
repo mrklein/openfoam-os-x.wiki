@@ -37,8 +37,8 @@ Generic instructions are as follows:
 
 ## Guides for specific versions
 
-1. [ESI OpenFOAM(R) and Homebrew]()
-2. [Foundation OpenFOAM(R) and Homebrew]()
+1. [ESI OpenFOAM(R) and Homebrew](ESI-OpenFOAM(R)-and-Homebrew)
+2. [Foundation OpenFOAM(R) and Homebrew](Foundation-OpenFOAM(R)-and-Homebrew)
 
 ## Misc guides
 
