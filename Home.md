@@ -23,7 +23,7 @@ Generic instructions are as follows:
 
 9. Issue `source etc/bashrc` command to set up environment.
 
-10. Increase maximum number of open files (necessary for creation of certain lnInclude folders)  
+10. Increase maximum number of open files (necessary for creation of certain `lnInclude` folders)  
     `ulimit -n 8912`
 
 10. Execute `Allwmake` script.
@@ -32,22 +32,25 @@ Generic instructions are as follows:
 
 12. Test installation.
 
-13. Add environment setup pieces to your `$HOME/.profile` file.
+13. Add environment setup pieces to your `$HOME/.zprofile` file.
 
 
 ## Guides for specific versions
 
-1. [OpenFOAM(R) release & Homebrew](OpenFOAM(R)-release-&-Homebrew)
-2. [OpenFOAM(R) git version & Homebrew](OpenFOAM(R)-git-version-&-Homebrew)
-3. [OpenFOAM(R)-dev & Homebrew](OpenFOAM(R)-dev-&-Homebrew)
+1. [ESI OpenFOAM(R) and Homebrew]()
+2. [Foundation OpenFOAM(R) and Homebrew]()
 
 ## Misc guides
 
-1. [Post-configuration](Post-configuration)
-2. [Testing installation](Testing-installation)
-3. [Resizing disk image](Resizing-disk-image)
-4. [OpenFOAM(R) 3.0.x and WM_LABEL_SIZE=64](OpenFOAM(R)-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
-5. [Notes on El Capitan](Notes-on-El-Capitan)
-6. [Binary archives](Binary-archives)
-7. [Creating APFS volume instead of disk image](APFS-volume)
+1. [Create APFS volume](APFS-volume)
+2. [Resize disk image](Resizing-disk-image)
+3. [Post-configuration](Post-configuration)
+4. [Testing installation](Testing-installation)
+
+## Archived guides
+1. [OpenFOAM(R) 3.0.x and WM_LABEL_SIZE=64](Archived/OpenFOAM(R)-3.0.(0%7Cx)-&-WM_LABEL_SIZE=64)
+2. [Notes on El Capitan](Archived/Notes-on-El-Capitan)
+3. [Binary archives](Archived/Binary-archives)
+4. [OpenFOAM(R) release adn Homebrew](Archived/OpenFOAM(R)-release-&-Homebrew)
+5. [OpenFOAM(R) git version and Homebrew](Archived/OpenFOAM(R)-git-version-&-Homebrew)
 

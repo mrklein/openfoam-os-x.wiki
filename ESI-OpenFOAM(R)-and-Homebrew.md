@@ -1,9 +1,11 @@
 # ESI OpenFOAM(R) and Homebrew
 
+Usually this OpenFOAM(R) version does not require patches. This guide can be considered as an extended version of [the official build instructions](https://develop.openfoam.com/Development/openfoam/-/blob/master/doc/Build.md).
+
 ## Note 1
 
 This guide assumes you've got Homebrew package manager installed. If it is not
-the case, install it following instructions at http://brew.sh.
+the case, install it following instructions at [http://brew.sh](http://brew.sh).
 
 ## Note 2
 
@@ -82,7 +84,7 @@ $ for f in $HOME/.OpenFOAM/config.sh/*; do \
     echo "DONE"; \
   done
 $ source etc/bashrc
-$ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
+$ [ "$(ulimit -n)" -lt "8192" ] && ulimit -n 8192
 $ ./Allwmake > log.Allwmake 2>&1
 ```
 
@@ -188,7 +190,7 @@ Environment setup:
 
 ```bash
 $ source etc/bashrc
-$ [ "$(ulimit -n)" -lt "4096" ] && ulimit -n 4096
+$ [ "$(ulimit -n)" -lt "8192" ] && ulimit -n 8192
 ```
 
 ## Compile
