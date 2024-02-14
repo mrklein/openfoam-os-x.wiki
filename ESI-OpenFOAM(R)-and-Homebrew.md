@@ -124,7 +124,7 @@ If you prefer to use APF sub-volume, refer to corresponding wiki page.
 ## Prepare sources
 
 ```bash
-$ FOAM_VERSON=<version>; curl -LO https://dl.openfoam.com/source/$FOAM_VERSION/OpenFOAM-$FOAM_VERSION.tgz
+$ _v=<version>; curl -LO https://dl.openfoam.com/source/$_v/OpenFOAM-$_v.tgz
 $ tar xzf OpenFOAM-<version>.tgz
 ```
 
