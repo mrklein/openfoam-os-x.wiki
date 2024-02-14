@@ -53,7 +53,7 @@ $ hdiutil create -size 64g -type SPARSEBUNDLE -fs HFSX -volname OpenFOAM -fsargs
 $ mkdir -p $HOME/OpenFOAM
 $ hdiutil attach -mountpoint $HOME/OpenFOAM OpenFOAM.sparsebundle
 $ cd $HOME/OpenFOAM
-$ FOAM_VERSON=<version>; curl -LO https://dl.openfoam.com/source/$FOAM_VERSION/OpenFOAM-$FOAM_VERSION.tgz
+$ _v=<version>; curl -LO https://dl.openfoam.com/source/$_v/OpenFOAM-$_v.tgz
 $ tar xzf OpenFOAM-<version>.tgz
 $ cd OpenFOAM-<version>
 $ mkdir -p $HOME/.OpenFOAM
